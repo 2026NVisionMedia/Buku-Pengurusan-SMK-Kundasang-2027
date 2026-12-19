@@ -631,41 +631,6 @@
 
         <!-- Sub-view 1: JK Kurikulum -->
         <div id="kur-view-jk" class="space-y-4">
-          <div class="sticky top-16 z-10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 no-print">
-            <div class="relative w-full sm:w-80">
-              <input type="text" placeholder="Tapis nama JK atau guru..." oninput="filterCommitteeAccordion('kurikulum-list', 'kurikulum-count', this.value)" class="w-full pl-9 pr-3.5 py-2 text-xs sm:text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 focus:border-[#2563EB]" />
-              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <span id="kurikulum-count" class="px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 border border-blue-200/80 dark:border-blue-800 text-[#2563EB] dark:text-blue-300 text-xs font-bold">Menunjukkan 21 Jawatankuasa</span>
-              <button onclick="setAllAccordions('kurikulum-list', true)" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-blue-900/30 dark:hover:bg-blue-900/50 text-[#2563EB] dark:text-blue-300 border border-blue-200/80 dark:border-blue-800 text-xs font-bold transition">Buka Semua</button>
-              <button onclick="setAllAccordions('kurikulum-list', false)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-xs font-bold transition">Tutup Semua</button>
-            </div>
-          </div>
-          <div id="kurikulum-list" class="space-y-3"></div>
-        </div>
-          <input type="text" placeholder="Tapis jawatankuasa / nama guru..." oninput="filterCards('pentadbiran-list', this.value)" class="w-full sm:w-72 px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-900/20 focus:border-brand-800" />
-        </div>
-        <div id="pentadbiran-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </section>
-
-      <!-- ==================== SECTION 4: BAHAGIAN C - KURIKULUM ==================== -->
-      <section id="sec-kurikulum" class="section-panel hidden space-y-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Bahagian C</span>
-            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Pengurusan Kurikulum Tahun 2027</h2>
-            <p class="text-xs text-slate-500">21 Jawatankuasa Kurikulum, Pakej Mata Pelajaran T1–T5 & Pemeriksa BRMG 2027</p>
-          </div>
-          <div class="flex flex-wrap gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl self-start">
-            <button onclick="switchKurikulumTab('jk')" data-kur-tab="jk" class="kur-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-900 text-white shadow-xs">21 Jawatankuasa</button>
-            <button onclick="switchKurikulumTab('pakej')" data-kur-tab="pakej" class="kur-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Pakej MP T1–T5</button>
-            <button onclick="switchKurikulumTab('brmg')" data-kur-tab="brmg" class="kur-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Pemeriksa BRMG (83)</button>
-          </div>
-        </div>
-
-        <!-- Sub-view 1: JK Kurikulum -->
-        <div id="kur-view-jk" class="space-y-4">
           <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 no-print lg:sticky lg:top-16 lg:z-10">
             <div class="relative w-full sm:w-80">
               <input type="text" placeholder="Tapis nama JK atau guru..." oninput="filterCommitteeAccordion('kurikulum-list', 'kurikulum-count', this.value)" class="w-full pl-9 pr-3.5 py-2 text-xs sm:text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 focus:border-[#2563EB]" />
