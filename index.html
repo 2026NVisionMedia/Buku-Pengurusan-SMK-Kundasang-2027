@@ -591,7 +591,7 @@
 
       <!-- ==================== SECTION 3: BAHAGIAN B - PENTADBIRAN ==================== -->
       <section id="sec-pentadbiran" class="section-panel hidden space-y-4">
-        <div class="sticky top-16 z-10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-soft flex flex-col gap-3.5 no-print">
+        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-soft flex flex-col gap-3.5 no-print lg:sticky lg:top-16 lg:z-10">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <span class="text-[11px] font-bold uppercase tracking-widest text-[#059669]">Bahagian B</span>
@@ -666,10 +666,18 @@
 
         <!-- Sub-view 1: JK Kurikulum -->
         <div id="kur-view-jk" class="space-y-4">
-          <div class="flex justify-end">
-            <input type="text" placeholder="Tapis JK Kurikulum / Ketua Panitia..." oninput="filterCards('kurikulum-list', this.value)" class="w-full sm:w-72 px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-900/20 focus:border-brand-800" />
+          <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 no-print lg:sticky lg:top-16 lg:z-10">
+            <div class="relative w-full sm:w-80">
+              <input type="text" placeholder="Tapis nama JK atau guru..." oninput="filterCommitteeAccordion('kurikulum-list', 'kurikulum-count', this.value)" class="w-full pl-9 pr-3.5 py-2 text-xs sm:text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 focus:border-[#2563EB]" />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <span id="kurikulum-count" class="px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 border border-blue-200/80 dark:border-blue-800 text-[#2563EB] dark:text-blue-300 text-xs font-bold">Menunjukkan 21 Jawatankuasa</span>
+              <button onclick="setAllAccordions('kurikulum-list', true)" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-blue-900/30 dark:hover:bg-blue-900/50 text-[#2563EB] dark:text-blue-300 border border-blue-200/80 dark:border-blue-800 text-xs font-bold transition">Buka Semua</button>
+              <button onclick="setAllAccordions('kurikulum-list', false)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-xs font-bold transition">Tutup Semua</button>
+            </div>
           </div>
-          <div id="kurikulum-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          <div id="kurikulum-list" class="space-y-3"></div>
         </div>
 
         <!-- Sub-view 2: Pakej Mata Pelajaran T1-T5 -->
@@ -758,7 +766,7 @@
 
       <!-- ==================== SECTION 5: BAHAGIAN D - HEM ==================== -->
       <section id="sec-hem" class="section-panel hidden space-y-4">
-        <div class="sticky top-16 z-10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-soft flex flex-col gap-3.5 no-print">
+        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-soft flex flex-col gap-3.5 no-print lg:sticky lg:top-16 lg:z-10">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <span class="text-[11px] font-bold uppercase tracking-widest text-[#D97706]">Bahagian D</span>
@@ -783,7 +791,7 @@
 
       <!-- ==================== SECTION 6: BAHAGIAN E - KOKURIKULUM ==================== -->
       <section id="sec-kokurikulum" class="section-panel hidden space-y-4">
-        <div class="sticky top-16 z-10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-soft flex flex-col gap-3.5 no-print">
+        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-soft flex flex-col gap-3.5 no-print lg:sticky lg:top-16 lg:z-10">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <span class="text-[11px] font-bold uppercase tracking-widest text-[#E11D48]">Bahagian E</span>
@@ -839,8 +847,9 @@
               <p class="font-semibold text-xs mt-0.5 text-slate-800 dark:text-slate-200">Pn. Megawana Dewi Ahmad, Pn. Elvy Jumat, Pn. Risnah Anak Linggang</p>
             </div>
           </div>
+        </div>
 
-        <div class="sticky top-16 z-10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 no-print">
+        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 no-print lg:sticky lg:top-16 lg:z-10">
           <div class="relative w-full sm:w-80">
             <input type="text" placeholder="Tapis nama JK atau guru PPKI..." oninput="filterCommitteeAccordion('ppki-list', 'ppki-count', this.value)" class="w-full pl-9 pr-3.5 py-2 text-xs sm:text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/25 focus:border-[#7C3AED]" />
             <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
