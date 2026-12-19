@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buku Pengurusan Digital Sekolah Tahun 2027 — SMK Kundasang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              950: '#022c22',
+              900: '#064E3B',
+              800: '#065F46',
+              700: '#047857',
+              600: '#059669',
+              100: '#D1FAE5',
+              50: '#ECFDF5',
+            },
+            gold: {
+              600: '#D97706',
+              500: '#F59E0B',
+              400: '#FBBF24',
+              100: '#FEF3C7',
+              50: '#FFFBEB',
+            }
+          },
+          boxShadow: {
+            'soft': '0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.04)',
+            'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    h1, h2, h3, h4, .font-heading { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+
+    /* Minimalist Custom Scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.25); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(6, 78, 59, 0.5); }
+
+    /* Highlight styling for live search */
+    mark.search-hl {
+      background-color: #FEF3C7;
+      color: #92400E;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .dark mark.search-hl {
+      background-color: rgba(217, 119, 6, 0.35);
+      color: #FDE68A;
+    }
+
+    @media print {
+      #sidebar, #topbar, .no-print { display: none !important; }
+      #main-wrapper { margin-left: 0 !important; padding: 0 !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .section-panel { display: block !important; page-break-after: always; }
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 dark:bg-[#0F172A] dark:text-slate-100 transition-colors duration-200 antialiased selection:bg-brand-900 selection:text-white">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-950/50 backdrop-blur-xs z-30 hidden lg:hidden transition-opacity"></div>
+
+  <!-- Executive Collapsible Sidebar -->
+  <aside id="sidebar" class="fixed top-0 left-0 z-40 h-screen w-72 bg-[#064E3B] text-white flex flex-col transition-all duration-300 -translate-x-full lg:translate-x-0 border-r border-emerald-950/60 shadow-xl">
+    <!-- Brand Header -->
+    <div class="h-16 px-4 border-b border-white/10 flex items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-3 overflow-hidden">
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-white/10 border border-white/15 p-1.5 flex items-center justify-center shadow-xs">
+          <svg viewBox="0 0 100 110" class="w-full h-full">
+            <path d="M10 10 Q50 20 90 10 L86 65 Q50 102 14 65 Z" fill="#ffffff" stroke="#FBBF24" stroke-width="5"/>
+            <path d="M12 12 L88 12 L15 55 Z" fill="#064E3B"/>
+            <path d="M13 46 L88 12 L87 26 L14 60 Z" fill="#DC2626"/>
+            <circle cx="30" cy="24" r="7" fill="#FBBF24"/>
+            <circle cx="33" cy="23" r="5.5" fill="#064E3B"/>
+            <path d="M22 72 L42 54 L56 64 L78 52 L82 72 Z" fill="#047857"/>
+            <rect x="68" y="42" width="6" height="14" rx="2" fill="#64748B"/>
+            <path d="M71 28 Q77 35 71 42 Q65 35 71 28 Z" fill="#DC2626"/>
+          </svg>
+        </div>
+        <div class="sidebar-label truncate">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-gold-400">E-Pengurusan</span>
+            <span class="px-1.5 py-0.2 rounded bg-gold-600/30 border border-gold-400/30 text-gold-300 text-[9px] font-bold">2027</span>
+          </div>
+          <h1 class="text-sm font-extrabold tracking-tight text-white truncate">SMK KUNDASANG</h1>
+        </div>
+      </div>
+      <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-emerald-200 hover:bg-white/10">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Culture & Moto Strip -->
+    <div class="px-4 py-2.5 bg-black/20 border-b border-white/10 sidebar-label shrink-0">
+      <div class="flex items-center justify-between text-[11px]">
+        <span class="font-semibold text-emerald-100">Moto: <strong class="text-white">Berilmu Progresif</strong></span>
+        <span class="text-gold-400 font-bold tracking-tight">SaKuRa Rise Up!</span>
+      </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1 text-[13px]">
+      <p class="px-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-emerald-300/70 sidebar-label">Eksekutif & Dasar</p>
+
+      <button onclick="navigate('utama')" data-nav="utama" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-semibold transition-all bg-white text-brand-900 shadow-xs">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span class="sidebar-label truncate">Utama & Perutusan Pengetua</span>
+      </button>
+
+      <button onclick="navigate('dasar')" data-nav="dasar" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-emerald-100/90 hover:bg-white/10 hover:text-white transition-all">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        <span class="sidebar-label truncate">Dasar & Ketetapan Unit</span>
+      </button>
+
+      <div class="pt-4 pb-1 px-3 sidebar-label">
+        <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-300/70">Jawatankuasa Induk</p>
+      </div>
+
+      <button onclick="navigate('pentadbiran')" data-nav="pentadbiran" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-emerald-100/90 hover:bg-white/10 hover:text-white transition-all">
+        <span class="flex items-center gap-3 truncate">
+          <span class="w-5 h-5 rounded-md bg-white/10 text-gold-400 text-[11px] font-bold flex items-center justify-center shrink-0">B</span>
+          <span class="sidebar-label truncate">Pengurusan & Pentadbiran</span>
+        </span>
+        <span class="sidebar-label text-[10px] font-semibold bg-white/10 px-1.5 py-0.5 rounded text-emerald-200">31</span>
+      </button>
+
+      <button onclick="navigate('kurikulum')" data-nav="kurikulum" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-emerald-100/90 hover:bg-white/10 hover:text-white transition-all">
+        <span class="flex items-center gap-3 truncate">
+          <span class="w-5 h-5 rounded-md bg-white/10 text-gold-400 text-[11px] font-bold flex items-center justify-center shrink-0">C</span>
+          <span class="sidebar-label truncate">Pengurusan Kurikulum</span>
+        </span>
+        <span class="sidebar-label text-[10px] font-semibold bg-white/10 px-1.5 py-0.5 rounded text-emerald-200">21</span>
+      </button>
+
+      <button onclick="navigate('hem')" data-nav="hem" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-emerald-100/90 hover:bg-white/10 hover:text-white transition-all">
+        <span class="flex items-center gap-3 truncate">
+          <span class="w-5 h-5 rounded-md bg-white/10 text-gold-400 text-[11px] font-bold flex items-center justify-center shrink-0">D</span>
+          <span class="sidebar-label truncate">Pengurusan HEM</span>
+        </span>
+        <span class="sidebar-label text-[10px] font-semibold bg-white/10 px-1.5 py-0.5 rounded text-emerald-200">23</span>
+      </button>
+
+      <button onclick="navigate('kokurikulum')" data-nav="kokurikulum" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-emerald-100/90 hover:bg-white/10 hover:text-white transition-all">
+        <span class="flex items-center gap-3 truncate">
+          <span class="w-5 h-5 rounded-md bg-white/10 text-gold-400 text-[11px] font-bold flex items-center justify-center shrink-0">E</span>
+          <span class="sidebar-label truncate">Pengurusan Kokurikulum</span>
+        </span>
+        <span class="sidebar-label text-[10px] font-semibold bg-white/10 px-1.5 py-0.5 rounded text-emerald-200">23</span>
+      </button>
+
+      <button onclick="navigate('ppki')" data-nav="ppki" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-emerald-100/90 hover:bg-white/10 hover:text-white transition-all">
+        <span class="flex items-center gap-3 truncate">
+          <span class="w-5 h-5 rounded-md bg-white/10 text-gold-400 text-[11px] font-bold flex items-center justify-center shrink-0">G</span>
+          <span class="sidebar-label truncate">Pengurusan PPKI</span>
+        </span>
+        <span class="sidebar-label text-[10px] font-semibold bg-white/10 px-1.5 py-0.5 rounded text-emerald-200">5</span>
+      </button>
+
+      <div class="pt-4 pb-1 px-3 sidebar-label">
+        <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-300/70">Operasi & Direktori</p>
+      </div>
+
+      <button onclick="navigate('bertugas')" data-nav="bertugas" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-emerald-100/90 hover:bg-white/10 hover:text-white transition-all">
+        <span class="flex items-center gap-3 truncate">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span class="sidebar-label truncate">Guru Bertugas Mingguan</span>
+        </span>
+        <span class="sidebar-label text-[10px] font-semibold bg-white/10 px-1.5 py-0.5 rounded text-emerald-200">M1-48</span>
+      </button>
+
+      <button onclick="navigate('staf')" data-nav="staf" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-emerald-100/90 hover:bg-white/10 hover:text-white transition-all">
+        <span class="flex items-center gap-3 truncate">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="sidebar-label truncate">Direktori & Tagging Staf</span>
+        </span>
+        <span class="sidebar-label text-[10px] font-semibold bg-white/10 px-1.5 py-0.5 rounded text-emerald-200">97</span>
+      </button>
+    </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="p-4 border-t border-white/10 bg-black/15 text-[11px] text-emerald-200/80 sidebar-label shrink-0">
+      <p class="font-semibold text-white">SMK Kundasang, P/S 105</p>
+      <p>89308 Ranau, Sabah</p>
+      <div class="mt-2 pt-2 border-t border-white/10 flex items-center justify-between text-[10px]">
+        <span class="text-gold-400 font-semibold">Inisiatif Digital DRIFT</span>
+        <span class="text-emerald-300">v2027.1</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Viewport Area -->
+  <div id="main-wrapper" class="lg:ml-72 min-h-screen flex flex-col transition-all duration-300">
+    <!-- Sticky Modern Topbar -->
+    <header id="topbar" class="sticky top-0 z-20 h-16 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-4 sm:px-6 flex items-center">
+      <div class="max-w-7xl w-full mx-auto flex items-center justify-between gap-3">
+        <!-- Left: Sidebar Collapse Trigger & Breadcrumb Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Buka Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <button onclick="toggleDesktopSidebar()" class="hidden lg:inline-flex p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Kecilkan / Kembangkan Menu Sisi">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h16"/></svg>
+          </button>
+          <div class="truncate">
+            <div class="hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-slate-400">
+              <span>Buku Pengurusan 2027</span>
+              <span>/</span>
+              <span id="breadcrumb-unit" class="text-brand-800 dark:text-emerald-400 font-semibold">Eksekutif</span>
+            </div>
+            <h2 id="page-title" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">Utama & Perutusan Pengetua</h2>
+          </div>
+        </div>
+
+        <!-- Right: Global Search, Dark Mode & Export PDF -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="relative w-44 sm:w-64 md:w-80">
+            <input
+              id="global-search"
+              type="text"
+              placeholder="Cari nama guru, JK, minggu..."
+              oninput="handleGlobalSearch(this.value)"
+              class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm rounded-xl bg-slate-100/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-900/20 focus:border-brand-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 transition-all"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <button id="clear-search-btn" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-slate-700 dark:hover:text-white text-xs font-bold">✕</button>
+          </div>
+
+          <button onclick="toggleTheme()" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-gold-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors" title="Tukar Mod Gelap / Mod Cerah">
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+
+          <button onclick="window.print()" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-semibold shadow-xs transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span>Cetak / PDF</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Global Search Results Drawer -->
+    <div id="global-search-results" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-gold-500/60 shadow-card p-5">
+        <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-gold-500 animate-pulse"></span>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Hasil Carian Pantas Langsung</h3>
+            <span id="search-count-badge" class="px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-900 dark:bg-brand-900/50 dark:text-emerald-300 text-xs font-bold">0</span>
+          </div>
+          <button onclick="clearGlobalSearch()" class="text-xs font-semibold text-slate-500 hover:text-red-600 transition-colors">Tutup Carian ✕</button>
+        </div>
+        <div id="global-search-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-96 overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+      <!-- ==================== SECTION 1: UTAMA & PERUTUSAN PENGETUA ==================== -->
+      <section id="sec-utama" class="section-panel space-y-6">
+        <!-- Executive Hero Banner -->
+        <div class="relative overflow-hidden rounded-2xl bg-[#064E3B] text-white p-6 sm:p-8 shadow-card border border-emerald-900">
+          <div class="absolute right-0 top-0 w-80 h-80 bg-gradient-to-bl from-gold-500/15 to-transparent rounded-full -mr-20 -mt-20 pointer-events-none"></div>
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-3 max-w-2xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-gold-500/20 border border-gold-400/40 text-gold-300 text-[11px] font-bold uppercase tracking-wider">Sesi Persekolahan 2027</span>
+                <span class="px-2.5 py-1 rounded-md bg-white/10 text-emerald-100 text-[11px] font-semibold">P/S 105, 89308 Ranau, Sabah</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Buku Pengurusan Digital Sekolah</h1>
+              <p class="text-sm text-emerald-100/90 leading-relaxed">
+                Portal rujukan rasmi tadbir urus organisasi, ketetapan unit, jawatankuasa induk dan jadual operasi harian <strong>SMK Kundasang</strong> berteraskan budaya kecemerlangan <strong>SaKuRa Rise Up!</strong> & transformasi digital <strong>DRIFT</strong>.
+              </p>
+              <!-- SaKuRa Values Pill Bar -->
+              <div class="pt-1 flex flex-wrap gap-1.5 text-[11px] font-medium">
+                <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-emerald-50"><strong class="text-gold-400">R</strong>esilience</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-emerald-50"><strong class="text-gold-400">I</strong>nnovation</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-emerald-50"><strong class="text-gold-400">S</strong>ynergy</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-emerald-50"><strong class="text-gold-400">E</strong>mpathy</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-emerald-50"><strong class="text-gold-400">U</strong>nited</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-emerald-50"><strong class="text-gold-400">P</strong>erseverance</span>
+              </div>
+            </div>
+
+            <!-- Quick Executive Shortcuts -->
+            <div class="grid grid-cols-2 gap-2.5 shrink-0 sm:w-80">
+              <button onclick="navigate('dasar')" class="p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-left transition group">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-gold-400">Garis Panduan</p>
+                <p class="text-xs font-bold text-white mt-0.5 group-hover:translate-x-0.5 transition-transform">Dasar & Ketetapan →</p>
+              </button>
+              <button onclick="navigate('bertugas')" class="p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-left transition group">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-gold-400">Minggu 1 – 48</p>
+                <p class="text-xs font-bold text-white mt-0.5 group-hover:translate-x-0.5 transition-transform">Guru Bertugas →</p>
+              </button>
+              <button onclick="navigate('kurikulum'); switchKurikulumTab('brmg')" class="p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-left transition group">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-gold-400">83 Guru Diselia</p>
+                <p class="text-xs font-bold text-white mt-0.5 group-hover:translate-x-0.5 transition-transform">Pemeriksa BRMG →</p>
+              </button>
+              <button onclick="navigate('staf')" class="p-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-brand-950 text-left transition shadow-xs group">
+                <p class="text-[10px] font-extrabold uppercase tracking-wider opacity-80">97 Warga Kerja</p>
+                <p class="text-xs font-extrabold mt-0.5 group-hover:translate-x-0.5 transition-transform">Direktori Staf →</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Metrics Row -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-soft">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Jumlah Warga Staf</span>
+              <span class="w-8 h-8 rounded-lg bg-brand-50 dark:bg-brand-900/40 text-brand-900 dark:text-emerald-400 flex items-center justify-center font-bold text-xs">ALL</span>
+            </div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2">97</p>
+            <p class="text-xs text-slate-500 mt-1">84 Guru & 13 Anggota Kumpulan Pelaksana</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-soft">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Aliran Perdana & UBK</span>
+              <span class="w-8 h-8 rounded-lg bg-gold-50 dark:bg-gold-600/20 text-gold-600 dark:text-gold-400 flex items-center justify-center font-bold text-xs">T1-5</span>
+            </div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2">59</p>
+            <p class="text-xs text-slate-500 mt-1">36 Pagi • 20 Petang • 2 UBK • 1 Pengetua</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-soft">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Tingkatan 6 & PPKI</span>
+              <span class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold text-xs">KHAS</span>
+            </div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2">25</p>
+            <p class="text-xs text-slate-500 mt-1">19 Guru Pra-U (T6) & 6 Guru PPKI</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-soft">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Jawatankuasa Induk</span>
+              <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center font-bold text-xs">JK</span>
+            </div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2">103</p>
+            <p class="text-xs text-slate-500 mt-1">Pentadbiran, Kurikulum, HEM, Kokum & PPKI</p>
+          </div>
+        </div>
+
+        <!-- Perutusan Pengetua -->
+        <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-soft">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-brand-900 text-gold-400 flex items-center justify-center font-heading font-extrabold text-lg tracking-wider shadow-xs shrink-0">
+                JB
+              </div>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Perutusan Rasmi Pengetua</span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">En. Jollity Bin Bollah</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Pengetua, SMK Kundasang, Ranau, Sabah</p>
+              </div>
+            </div>
+            <span class="self-start sm:self-center px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-900 dark:text-emerald-300 border border-brand-100 dark:border-emerald-800 text-xs font-bold">
+              “Berilmu Progresif • SaKuRa Rise Up!”
+            </span>
+          </div>
+
+          <div class="space-y-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <p class="font-semibold text-slate-900 dark:text-white">Salam Sejahtera, Salam Malaysia MADANI dan Salam SaKuRa Rise Up!</p>
+            <p>
+              Syukur ke hadrat Tuhan kerana dengan limpah kurnia-Nya, <strong>Buku Pengurusan Digital Sekolah Tahun 2027</strong> bagi SMK Kundasang berjaya diterbitkan sebagai panduan operasi utama seluruh warga pendidik dan Anggota Kumpulan Pelaksana (AKP). Pendigitalan buku pengurusan ini merupakan manifestasi komitmen berterusan kita dalam menjayakan inisiatif transformasi digital sekolah iaitu <strong>DRIFT (Digital Reform and Innovation for Teaching)</strong> bagi memastikan tadbir urus maklumat yang lebih pantas, telus, cekap dan mesra pengguna.
+            </p>
+            <p>
+              Memasuki sesi persekolahan 2027, seluruh jentera pengurusan sekolah merangkumi Unit Pentadbiran, Kurikulum, Hal Ehwal Murid, Kokurikulum, Tingkatan 6 serta Program Pendidikan Khas Integrasi (PPKI) telah disusun secara holistik. Setiap jawatankuasa dibentuk berasaskan prinsip kebersamaan dan akauntabiliti profesional agar setiap perancangan strategik sekolah dapat diterjemahkan kepada keberhasilan murid yang nyata.
+            </p>
+            <p>
+              Saya menyeru seluruh warga SMK Kundasang untuk terus menghayati teras budaya kerja kita iaitu <strong>SaKuRa (Resilience, Innovation, Synergy, Empathy, United, Perseverance)</strong>. Marilah kita melindungi masa instruksional (MMI), memperkasakan pentaksiran bilik darjah (PBD), membudayakan sahsiah terpuji, serta menggilap potensi kokurikulum anak-anak didik kita dengan sokongan padu PIBG dan komuniti setempat demi memartabatkan moto keramat sekolah, <strong>“Berilmu Progresif”</strong>.
+            </p>
+            <div class="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-bold text-slate-900 dark:text-white">EN. JOLLITY BIN BOLLAH</p>
+                <p class="text-xs text-slate-500">Pengetua SMK Kundasang, Ranau</p>
+              </div>
+              <div class="flex items-center gap-2 text-xs font-semibold text-brand-800 dark:text-emerald-400">
+                <span>#SaKuRaRiseUp</span>
+                <span>•</span>
+                <span>#DRIFT2027</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Barisan Pentadbir & Ketua Bidang 2027 -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-soft space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Barisan Pengurusan Tertinggi & Ketua Bidang 2027</h3>
+              <p class="text-xs text-slate-500">Jawatankuasa Pengurusan Sekolah (G7+) SMK Kundasang</p>
+            </div>
+            <span class="self-start px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold">12 Kepimpinan Utama</span>
+          </div>
+
+          <!-- Pentadbir -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-4 rounded-xl bg-brand-900 text-white shadow-xs">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-gold-500 text-brand-950">Pengetua</span>
+              <h4 class="font-bold text-sm mt-2">En. Jollity Bin Bollah</h4>
+              <p class="text-xs text-emerald-200 mt-0.5">Pengerusi Induk Sekolah</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-800 dark:text-emerald-400">PK Pentadbiran</span>
+              <h4 class="font-bold text-sm mt-1">En. Norbert Miadin</h4>
+              <p class="text-xs text-slate-500 mt-0.5">Pentadbiran & Kurikulum</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-800 dark:text-emerald-400">PK Hal Ehwal Murid</span>
+              <h4 class="font-bold text-sm mt-1">Tn. Hj. Suhadi Bin Saidi</h4>
+              <p class="text-xs text-slate-500 mt-0.5">Disiplin, Sahsiah & Kebajikan</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-800 dark:text-emerald-400">PK Kokurikulum</span>
+              <h4 class="font-bold text-sm mt-1">Pn. Hasiah Kumil</h4>
+              <p class="text-xs text-slate-500 mt-0.5">UB, Kelab, Sukan & 1M1S</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400">PK Petang</span>
+              <h4 class="font-bold text-sm mt-1">En. Sajdi Jupin</h4>
+              <p class="text-xs text-slate-500 mt-0.5">Pengurusan Sesi Petang</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400">PK Tingkatan 6</span>
+              <h4 class="font-bold text-sm mt-1">Pn. Aniwati M. Wasnin</h4>
+              <p class="text-xs text-slate-500 mt-0.5">Pengurusan Pra-Universiti</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 sm:col-span-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-red-700 dark:text-red-400">Penyelaras PPKI</span>
+              <h4 class="font-bold text-sm mt-1">En. Julairin Bin Sharin</h4>
+              <p class="text-xs text-slate-500 mt-0.5">Program Pendidikan Khas Integrasi (Kefungsian Sederhana & Rendah)</p>
+            </div>
+          </div>
+
+          <!-- Barisan Ketua Bidang -->
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Barisan Ketua Bidang (GKMP) 2027</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-800/40">
+                <span class="text-[10px] font-bold text-brand-800 dark:text-emerald-400 uppercase">KB Bahasa</span>
+                <p class="font-bold text-slate-900 dark:text-white mt-0.5">Pn. Jalisa Nasiri</p>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-800/40">
+                <span class="text-[10px] font-bold text-brand-800 dark:text-emerald-400 uppercase">KB Sains & Matematik</span>
+                <p class="font-bold text-slate-900 dark:text-white mt-0.5">Pn. Judah Binti Jawin</p>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-800/40">
+                <span class="text-[10px] font-bold text-brand-800 dark:text-emerald-400 uppercase">KB Kemanusiaan</span>
+                <p class="font-bold text-slate-900 dark:text-white mt-0.5">En. Amran Chin Vui Keong</p>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-800/40">
+                <span class="text-[10px] font-bold text-brand-800 dark:text-emerald-400 uppercase">KB Teknik & Vokasional</span>
+                <p class="font-bold text-slate-900 dark:text-white mt-0.5">Pn. Donneliy Jaim</p>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-800/40">
+                <span class="text-[10px] font-bold text-brand-800 dark:text-emerald-400 uppercase">KB Pendidikan Islam</span>
+                <p class="font-bold text-slate-900 dark:text-white mt-0.5">Ustzh. Zaiton Binti Othman</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 2: DASAR & KETETAPAN UNIT ==================== -->
+      <section id="sec-dasar" class="section-panel hidden space-y-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-soft">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Pematuhan Tadbir Urus</span>
+              <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Dasar & Ketetapan Rasmi Mengikut Unit</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Garis panduan pelaksanaan operasi tahun 2027 bagi Pentadbiran, Kurikulum, HEM dan Kokurikulum</p>
+            </div>
+            <!-- Unit Filter Tabs -->
+            <div class="flex flex-wrap gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl self-start">
+              <button onclick="switchDasarTab('all')" data-dasar-tab="all" class="dasar-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-900 text-white shadow-xs">Semua (4)</button>
+              <button onclick="switchDasarTab('pentadbiran')" data-dasar-tab="pentadbiran" class="dasar-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Pentadbiran</button>
+              <button onclick="switchDasarTab('kurikulum')" data-dasar-tab="kurikulum" class="dasar-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Kurikulum</button>
+              <button onclick="switchDasarTab('hem')" data-dasar-tab="hem" class="dasar-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">HEM</button>
+              <button onclick="switchDasarTab('kokurikulum')" data-dasar-tab="kokurikulum" class="dasar-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Kokurikulum</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Unit Pentadbiran -->
+            <div data-dasar-card="pentadbiran" class="dasar-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-5 space-y-3">
+              <div class="flex items-center gap-3 pb-2 border-b border-slate-200/70 dark:border-slate-700/70">
+                <span class="w-9 h-9 rounded-xl bg-brand-900 text-gold-400 font-heading font-extrabold flex items-center justify-center text-sm">B</span>
+                <div>
+                  <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Unit Pengurusan & Pentadbiran</h3>
+                  <p class="text-xs text-slate-500">PK Pentadbiran: En. Norbert Miadin</p>
+                </div>
+              </div>
+              <ul class="space-y-2.5 text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed list-disc pl-4">
+                <li><strong>Kemas Kini Sistem & Data Rasmi:</strong> Pegawai meja wajib mengemas kini data dalam sistem <em>eOperasi, HRMIS, ePrestasi (PBPPP), ePangkat, DELIMa,</em> serta melengkapkan eviden <em>SKPM</em> mengikut takwim.</li>
+                <li><strong>Pematuhan EKSA & Penyelaras Bilik Khas:</strong> Semua penyelaras bilik khas dan papan kenyataan memastikan keceriaan, keselamatan fizikal, pelabelan EKSA serta maklumat semasa sentiasa dikemas kini.</li>
+                <li><strong>Pemantauan Kontraktor Kebersihan & Keselamatan:</strong> Laporan prestasi harian/bulanan kontraktor diselia oleh jawatankuasa penyelaras bagi menjamin persekitaran sekolah kondusif dan selamat.</li>
+                <li><strong>Tatacara Kewangan (JPKA) & Pengurusan Aset (JKPAK):</strong> Semua perolehan dan sebut harga wajib mematuhi pekeliling perbendaharaan; daftar harta modal dan inventori diverifikasi mengikut jadual.</li>
+                <li><strong>Keberadaan Staf & Urusan Rasmi:</strong> Rekod kehadiran dan keberadaan guru/AKP dipantau setiap hari; sebarang urusan luar atau permohonan cuti mesti mendapat kelulusan awal Pengetua.</li>
+              </ul>
+            </div>
+
+            <!-- Unit Kurikulum -->
+            <div data-dasar-card="kurikulum" class="dasar-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-5 space-y-3">
+              <div class="flex items-center gap-3 pb-2 border-b border-slate-200/70 dark:border-slate-700/70">
+                <span class="w-9 h-9 rounded-xl bg-gold-600 text-white font-heading font-extrabold flex items-center justify-center text-sm">C</span>
+                <div>
+                  <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Unit Pengurusan Kurikulum</h3>
+                  <p class="text-xs text-slate-500">SU Kurikulum: Pn. Jecklin Ishak</p>
+                </div>
+              </div>
+              <ul class="space-y-2.5 text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed list-disc pl-4">
+                <li><strong>Melindungi Masa Instruksional (MMI):</strong> PdP wajib bermula dan tamat menepati jadual waktu. Guru yang berkursus atau bercuti mesti meninggalkan modul/bahan PdP untuk tindakan guru ganti.</li>
+                <li><strong>Penghantaran eRPH & Semakan BRMG:</strong> Penghantaran eRPH mingguan adalah wajib pada setiap hujung minggu dan disemak oleh barisan pentadbir serta Ketua Bidang mengikut agihan Pemeriksa BRMG 2027.</li>
+                <li><strong>Pelaksanaan PBD & Headcount (MyTARGET):</strong> Pentaksiran Bilik Darjah dilaksanakan secara berterusan dan autentik; penetapan sasaran ETR serta intervensi Murid Fokus (DTP) dikemas kini selepas setiap peperiksaan.</li>
+                <li><strong>Pencerapan Klinikal & Pembudayaan PLC:</strong> Pencerapan Standard 4 SKPM dijalankan sekurang-kurangnya dua kali setahun bersama amalan PLC (<em>Learning Walk, Lesson Study, Peer Coaching</em>).</li>
+                <li><strong>Pengurusan Fail Panitia & Peperiksaan:</strong> Fail panitia diselaraskan mengikut piawaian sekolah; pengurusan peperiksaan dalaman (T1–T6) dan awam (SPM/STPM) mematuhi sepenuhnya SOP UPP.</li>
+              </ul>
+            </div>
+
+            <!-- Unit HEM -->
+            <div data-dasar-card="hem" class="dasar-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-5 space-y-3">
+              <div class="flex items-center gap-3 pb-2 border-b border-slate-200/70 dark:border-slate-700/70">
+                <span class="w-9 h-9 rounded-xl bg-red-700 text-white font-heading font-extrabold flex items-center justify-center text-sm">D</span>
+                <div>
+                  <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Unit Pengurusan Hal Ehwal Murid (HEM)</h3>
+                  <p class="text-xs text-slate-500">PK HEM: Tn. Hj. Suhadi Bin Saidi</p>
+                </div>
+              </div>
+              <ul class="space-y-2.5 text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed list-disc pl-4">
+                <li><strong>Semua Guru Adalah Guru Disiplin:</strong> Setiap guru bertanggungjawab memantau disiplin, sahsiah dan merekodkan amalan baik serta salah laku murid dalam sistem SSDM secara konsisten.</li>
+                <li><strong>Kehadiran Murid Harian (APDM / idMe):</strong> Guru kelas wajib mengunci masuk kehadiran harian <strong>sebelum jam 9.00 pagi</strong> (Sesi Pagi/T6/PPKI) dan <strong>sebelum jam 3.00 petang</strong> (Sesi Petang).</li>
+                <li><strong>Program 3K & Bebas Denggi:</strong> Kebersihan, kesihatan dan keselamatan bilik darjah serta kawasan sekolah dipantau berterusan termasuk pemeriksaan berkala pencegahan denggi.</li>
+                <li><strong>Kebajikan, Bantuan & SPBT:</strong> Pengurusan bantuan BAP, KWAPM, BKP, BKPU, EMK, Zakat, Pakaian Beruniform dan pengagihan buku teks SPBT dilaksanakan secara telus dan menepati tempoh masa.</li>
+                <li><strong>Pengurusan Asrama & Sifar Murid Cicir:</strong> Kebajikan serta keselamatan penghuni asrama diselia oleh JK Warden; intervensi awal dilaksanakan bersama UBK dan PIBG bagi murid berisiko cicir.</li>
+              </ul>
+            </div>
+
+            <!-- Unit Kokurikulum -->
+            <div data-dasar-card="kokurikulum" class="dasar-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-5 space-y-3">
+              <div class="flex items-center gap-3 pb-2 border-b border-slate-200/70 dark:border-slate-700/70">
+                <span class="w-9 h-9 rounded-xl bg-teal-700 text-white font-heading font-extrabold flex items-center justify-center text-sm">E</span>
+                <div>
+                  <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Unit Pengurusan Kokurikulum</h3>
+                  <p class="text-xs text-slate-500">PK Kokurikulum: Pn. Hasiah Kumil</p>
+                </div>
+              </div>
+              <ul class="space-y-2.5 text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed list-disc pl-4">
+                <li><strong>Perjumpaan Kokurikulum Mingguan:</strong> Kehadiran guru penasihat dan murid dalam aktiviti Unit Beruniform (7 unit), Kelab & Persatuan (13 unit) serta Sukan & Permainan (10 unit) adalah wajib dan direkodkan.</li>
+                <li><strong>Pelaksanaan Dasar 1Murid 1Sukan (1M1S):</strong> Setiap murid wajib menyertai sekurang-kurangnya satu aktiviti sukan dan didaftarkan mengikut Rumah Sukan (Kenanga, Melati, Kemboja, Teratai & PPKI).</li>
+                <li><strong>Pelaporan OPR, i-KePS & Skor PAJSK:</strong> Semua Ketua Guru Penasihat dan Guru Kelas melengkapkan data kehadiran, rekod pencapaian, OPR program dan pemarkahan PAJSK sebelum tarikh akhir.</li>
+                <li><strong>Keselamatan & Kebenaran Aktiviti Luar:</strong> Borang kebenaran bertulis ibu bapa/penjaga, nisbah guru pengiring dan pematuhan SOP keselamatan wajib dipatuhi bagi sebarang penyertaan luar sekolah.</li>
+                <li><strong>Kejurulatihan Bakat & Perpaduan RIMUP:</strong> Latihan berfokus dilaksanakan oleh JK Kejurulatihan Sekolah bersama program integrasi RIMUP untuk memupuk perpaduan dan kecemerlangan sukan.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 3: BAHAGIAN B - PENTADBIRAN ==================== -->
+      <section id="sec-pentadbiran" class="section-panel hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-brand-800 dark:text-emerald-400">Bahagian B</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Pengurusan & Pentadbiran Tahun 2027</h2>
+            <p class="text-xs text-slate-500">31 Jawatankuasa Pengurusan Pentadbiran & Pengurusan Pejabat</p>
+          </div>
+          <input type="text" placeholder="Tapis jawatankuasa / nama guru..." oninput="filterCards('pentadbiran-list', this.value)" class="w-full sm:w-72 px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-900/20 focus:border-brand-800" />
+        </div>
+        <div id="pentadbiran-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ==================== SECTION 4: BAHAGIAN C - KURIKULUM ==================== -->
+      <section id="sec-kurikulum" class="section-panel hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Bahagian C</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Pengurusan Kurikulum Tahun 2027</h2>
+            <p class="text-xs text-slate-500">21 Jawatankuasa Kurikulum, Pakej Mata Pelajaran T1–T5 & Pemeriksa BRMG 2027</p>
+          </div>
+          <div class="flex flex-wrap gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl self-start">
+            <button onclick="switchKurikulumTab('jk')" data-kur-tab="jk" class="kur-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-900 text-white shadow-xs">21 Jawatankuasa</button>
+            <button onclick="switchKurikulumTab('pakej')" data-kur-tab="pakej" class="kur-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Pakej MP T1–T5</button>
+            <button onclick="switchKurikulumTab('brmg')" data-kur-tab="brmg" class="kur-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Pemeriksa BRMG (83)</button>
+          </div>
+        </div>
+
+        <!-- Sub-view 1: JK Kurikulum -->
+        <div id="kur-view-jk" class="space-y-4">
+          <div class="flex justify-end">
+            <input type="text" placeholder="Tapis JK Kurikulum / Ketua Panitia..." oninput="filterCards('kurikulum-list', this.value)" class="w-full sm:w-72 px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-900/20 focus:border-brand-800" />
+          </div>
+          <div id="kurikulum-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Sub-view 2: Pakej Mata Pelajaran T1-T5 -->
+        <div id="kur-view-pakej" class="hidden space-y-5">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-soft overflow-x-auto">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mb-3">Pakej Mata Pelajaran Tingkatan 4 & 5 Tahun 2027</h3>
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-brand-900 text-white">
+                  <th class="p-3 rounded-tl-xl">Kelas</th>
+                  <th class="p-3">Mata Pelajaran Teras & Wajib</th>
+                  <th class="p-3">MP Elektif Tingkatan 4</th>
+                  <th class="p-3 rounded-tr-xl">MP Elektif Tingkatan 5</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                  <td class="p-3 font-bold text-brand-900 dark:text-emerald-400">4 & 5 SAINS</td>
+                  <td class="p-3">BM, BI, Matematik, Sejarah, PI/PM<br><span class="text-xs font-semibold text-slate-500">Wajib: PJPK</span></td>
+                  <td class="p-3">Biologi, Kimia, Matematik Tambahan, Fizik<br><span class="inline-block mt-1 px-2 py-0.5 rounded bg-brand-50 text-brand-900 text-[11px] font-bold">Pakej STEM (A)</span></td>
+                  <td class="p-3">Biologi, Kimia, Matematik Tambahan, Fizik / P. Perakaunan<br><span class="inline-block mt-1 px-2 py-0.5 rounded bg-brand-50 text-brand-900 text-[11px] font-bold">STEM (A) & Kemanusiaan</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                  <td class="p-3 font-bold text-brand-900 dark:text-emerald-400">4 & 5 EKONOMI</td>
+                  <td class="p-3">BM, BI, Matematik, Sains, Sejarah, PI/PM<br><span class="text-xs font-semibold text-slate-500">Wajib: PJPK</span></td>
+                  <td class="p-3">Ekonomi, P. Perakaunan, BKD / KMK<br><span class="inline-block mt-1 px-2 py-0.5 rounded bg-gold-50 text-gold-600 text-[11px] font-bold">Kemanusiaan & Sastera Ikhtisas</span></td>
+                  <td class="p-3">Ekonomi, P. Perakaunan / KMK, BKD / PSV<br><span class="inline-block mt-1 px-2 py-0.5 rounded bg-gold-50 text-gold-600 text-[11px] font-bold">Kemanusiaan & Sastera Ikhtisas</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                  <td class="p-3 font-bold text-brand-900 dark:text-emerald-400">4 & 5 TEKNOLOGI</td>
+                  <td class="p-3">BM, BI, Matematik, Sains, Sejarah, PI/PM<br><span class="text-xs font-semibold text-slate-500">Wajib: PJPK</span></td>
+                  <td class="p-3">Pertanian, SRT / Sains Sukan, Perniagaan / BKD<br><span class="inline-block mt-1 px-2 py-0.5 rounded bg-teal-50 text-teal-800 text-[11px] font-bold">Pakej STEM (C) & Kemanusiaan</span></td>
+                  <td class="p-3">Perniagaan, Pertanian / Sains Sukan, BKD / SRT<br><span class="inline-block mt-1 px-2 py-0.5 rounded bg-teal-50 text-teal-800 text-[11px] font-bold">Pakej STEM (C) & Kemanusiaan</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                  <td class="p-3 font-bold text-brand-900 dark:text-emerald-400">4 & 5 SASTERA</td>
+                  <td class="p-3">BM, BI, Matematik, Sains, Sejarah, PI/PM<br><span class="text-xs font-semibold text-slate-500">Wajib: PJPK</span></td>
+                  <td class="p-3">Geografi, PSV<br><span class="inline-block mt-1 px-2 py-0.5 rounded bg-gold-50 text-gold-600 text-[11px] font-bold">Kemanusiaan & Sastera Ikhtisas</span></td>
+                  <td class="p-3">Geografi, PSV<br><span class="inline-block mt-1 px-2 py-0.5 rounded bg-gold-50 text-gold-600 text-[11px] font-bold">Kemanusiaan & Sastera Ikhtisas</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                  <td class="p-3 font-bold text-brand-900 dark:text-emerald-400">4 & 5 SENI</td>
+                  <td class="p-3">BM, BI, Matematik, Sains, Sejarah, PI/PM<br><span class="text-xs font-semibold text-slate-500">Wajib: PJPK</span></td>
+                  <td class="p-3">PSV<br><span class="inline-block mt-1 px-2 py-0.5 rounded bg-gold-50 text-gold-600 text-[11px] font-bold">Kemanusiaan & Sastera Ikhtisas</span></td>
+                  <td class="p-3">PSV<br><span class="inline-block mt-1 px-2 py-0.5 rounded bg-gold-50 text-gold-600 text-[11px] font-bold">Kemanusiaan & Sastera Ikhtisas</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-soft space-y-2.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Mata Pelajaran Tingkatan 1 – 3</h3>
+              <p class="text-xs text-slate-500 leading-relaxed"><strong>Teras:</strong> Bahasa Melayu, Bahasa Inggeris, Matematik, Sejarah, Geografi, Sains, Pend. Islam, Pend. Moral, RBT / T&D, PSV, PJPK.</p>
+              <div class="pt-1 space-y-1.5 text-xs">
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700"><strong>T1–T3 DINAMIK:</strong> Elektif PSV / Pendidikan Muzik</div>
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700"><strong>T1–T3 KAA:</strong> Elektif Bahasa Arab (BA) & KKQ</div>
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700"><strong>T1–T3 ANALITIS:</strong> Elektif Bahasa Kadazandusun (BKD)</div>
+              </div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-soft space-y-2.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Senarai Nama & Bilangan Kelas 2027</h3>
+              <p class="text-xs text-slate-500 leading-relaxed"><strong>Nama Kelas T1–T3:</strong> Analitis (T1–3), Efektif (T1–3), Dinamik (T1–3), Inovatif (T1–3), KAA (T1–3), Kreatif (T1).</p>
+              <div class="grid grid-cols-5 gap-2 pt-2 text-center">
+                <div class="p-2.5 rounded-xl bg-brand-50 dark:bg-slate-800 border border-brand-100 dark:border-slate-700"><p class="text-[11px] text-slate-500">Ting. 1</p><p class="text-lg font-extrabold text-brand-900 dark:text-emerald-400">6</p></div>
+                <div class="p-2.5 rounded-xl bg-brand-50 dark:bg-slate-800 border border-brand-100 dark:border-slate-700"><p class="text-[11px] text-slate-500">Ting. 2</p><p class="text-lg font-extrabold text-brand-900 dark:text-emerald-400">5</p></div>
+                <div class="p-2.5 rounded-xl bg-brand-50 dark:bg-slate-800 border border-brand-100 dark:border-slate-700"><p class="text-[11px] text-slate-500">Ting. 3</p><p class="text-lg font-extrabold text-brand-900 dark:text-emerald-400">5</p></div>
+                <div class="p-2.5 rounded-xl bg-gold-50 dark:bg-slate-800 border border-gold-100 dark:border-slate-700"><p class="text-[11px] text-slate-500">Ting. 4</p><p class="text-lg font-extrabold text-gold-600 dark:text-gold-400">5</p></div>
+                <div class="p-2.5 rounded-xl bg-gold-50 dark:bg-slate-800 border border-gold-100 dark:border-slate-700"><p class="text-[11px] text-slate-500">Ting. 5</p><p class="text-lg font-extrabold text-gold-600 dark:text-gold-400">5</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-view 3: Pemeriksa BRMG 2027 -->
+        <div id="kur-view-brmg" class="hidden space-y-4">
+          <div class="bg-gold-50 dark:bg-gold-600/10 border border-gold-500/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium">
+              Agihan Pengurusan Buku Rekod Mengajar Guru (BRMG) & Buku Laporan Bimbingan & Kaunseling Tahun 2027 (Jumlah: <strong>83 Guru</strong> diselia, tidak termasuk Pengetua).
+            </p>
+            <input type="text" placeholder="Cari nama pemeriksa / guru..." oninput="filterCards('brmg-list', this.value)" class="w-full sm:w-64 px-3 py-1.5 text-xs sm:text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div id="brmg-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 5: BAHAGIAN D - HEM ==================== -->
+      <section id="sec-hem" class="section-panel hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-red-700 dark:text-red-400">Bahagian D</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Pengurusan Hal Ehwal Murid (HEM) 2027</h2>
+            <p class="text-xs text-slate-500">23 Jawatankuasa Pengurusan HEM • Ketetapan: Semua Guru Adalah Guru Disiplin</p>
+          </div>
+          <input type="text" placeholder="Tapis JK HEM / nama guru..." oninput="filterCards('hem-list', this.value)" class="w-full sm:w-72 px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-900/20 focus:border-brand-800" />
+        </div>
+        <div id="hem-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ==================== SECTION 6: BAHAGIAN E - KOKURIKULUM ==================== -->
+      <section id="sec-kokurikulum" class="section-panel hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-teal-700 dark:text-teal-400">Bahagian E</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Pengurusan Kokurikulum Tahun 2027</h2>
+            <p class="text-xs text-slate-500">23 Jawatankuasa Induk, Unit Beruniform, Kelab & Persatuan, Sukan Permainan & Rumah Sukan</p>
+          </div>
+          <input type="text" placeholder="Tapis unit kokurikulum / nama guru..." oninput="filterCards('kokurikulum-list', this.value)" class="w-full sm:w-72 px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-900/20 focus:border-brand-800" />
+        </div>
+        <div id="kokurikulum-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ==================== SECTION 7: BAHAGIAN G - PPKI ==================== -->
+      <section id="sec-ppki" class="section-panel hidden space-y-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-soft">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-brand-800 dark:text-emerald-400">Bahagian G</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Program Pendidikan Khas Integrasi (PPKI) 2027</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Carta Kepimpinan, Penyelaras Mata Pelajaran KSSMPK, Jawatankuasa & Takwim PPKI</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4">
+            <div class="p-3.5 rounded-xl bg-brand-900 text-white">
+              <p class="text-[10px] uppercase text-gold-400 font-bold">Penyelaras PPKI</p>
+              <p class="font-bold text-sm mt-0.5">En. Julairin Bin Sharin</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+              <p class="text-[10px] uppercase text-brand-800 dark:text-emerald-400 font-bold">SU Kurikulum PPKI</p>
+              <p class="font-bold text-sm mt-0.5">Pn. Mariana John</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+              <p class="text-[10px] uppercase text-brand-800 dark:text-emerald-400 font-bold">SU HEM PPKI</p>
+              <p class="font-bold text-sm mt-0.5">Pn. Angeline Liji</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+              <p class="text-[10px] uppercase text-brand-800 dark:text-emerald-400 font-bold">SU Kokurikulum PPKI</p>
+              <p class="font-bold text-sm mt-0.5">Pn. Liberia Binti Inggam</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+              <p class="text-[10px] uppercase text-brand-800 dark:text-emerald-400 font-bold">Bendahari PPKI</p>
+              <p class="font-bold text-sm mt-0.5">En. Pradeshsing Padamlal Limbu</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-gold-50 dark:bg-gold-600/10 border border-gold-500/30">
+              <p class="text-[10px] uppercase text-gold-600 dark:text-gold-400 font-bold">Pembantu Pengurusan Murid (PPM)</p>
+              <p class="font-semibold text-xs mt-0.5 text-slate-800 dark:text-slate-200">Pn. Megawana Dewi Ahmad, Pn. Elvy Jumat, Pn. Risnah Anak Linggang</p>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Guru Kelas & PPM KHAM PPKI</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700"><strong>KHAM MELATI:</strong><br>Pn. Angeline Liji / Pn. Risnah</div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700"><strong>KHAM MATAHARI:</strong><br>Pn. Mariana John / Pn. Megawana Dewi</div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700"><strong>KHAM MAWAR:</strong><br>Pn. Liberia Inggam / Pn. Risnah</div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700"><strong>KHAM MELUR:</strong><br>Pn. Yatisah Dusain / Pn. Elvy Jumat</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="ppki-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <!-- Takwim PPKI -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-soft overflow-x-auto">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Takwim Program PPKI SMK Kundasang Tahun 2027</h3>
+            <input type="text" placeholder="Cari program / bulan PPKI..." oninput="filterTable('takwim-ppki-table', this.value)" class="w-full sm:w-64 px-3 py-1.5 text-xs rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <table id="takwim-ppki-table" class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-brand-900 text-white">
+                <th class="p-3 rounded-tl-xl w-36">Bulan / Tarikh</th>
+                <th class="p-3">Aktiviti / Program</th>
+                <th class="p-3 rounded-tr-xl">Catatan / Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="takwim-ppki-body" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 8: GURU BERTUGAS MINGGUAN 2027 ==================== -->
+      <section id="sec-bertugas" class="section-panel hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-soft space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Jadual Operasi Mingguan</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Jadual Guru Bertugas Mingguan Tahun 2027</h2>
+              <p class="text-xs text-slate-500">Minggu 1 hingga Minggu 48 • Sesi Pagi, Sesi Petang, Tingkatan 6 & PPKI</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1.5 rounded-xl bg-gold-50 dark:bg-gold-600/20 text-gold-600 dark:text-gold-300 border border-gold-500/30 text-xs font-bold">(K) = Ketua Kumpulan</span>
+              <input type="text" placeholder="Cari nama guru atau minggu..." oninput="filterTable('bertugas-table', this.value)" class="w-full sm:w-64 px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <table id="bertugas-table" class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-brand-900 text-white">
+                  <th class="p-3 w-16">Minggu</th>
+                  <th class="p-3 w-28">Tarikh</th>
+                  <th class="p-3">Sesi Pagi</th>
+                  <th class="p-3">Sesi Petang</th>
+                  <th class="p-3">Tingkatan 6</th>
+                  <th class="p-3">PPKI</th>
+                </tr>
+              </thead>
+              <tbody id="bertugas-body" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+
+          <!-- Catatan Rasmi -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-red-600 space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
+            <p class="font-extrabold uppercase tracking-wider text-red-700 dark:text-red-400">Catatan & Ketetapan Buku Laporan Guru Bertugas Mingguan:</p>
+            <ol class="list-decimal pl-5 space-y-1">
+              <li>Guru Bertugas <strong>WAJIB</strong> mengisi Buku Laporan Guru Bertugas Mingguan dengan tepat dan lengkap.</li>
+              <li>Guru boleh bertukar minggu bertugas sekiranya ada keperluan. Maklumkan kepada ketua kumpulan masing-masing.</li>
+              <li>Buku Laporan Bertugas Mingguan perlu dihantar kepada Pengetua setiap minggu (<strong>hari Jumaat</strong> untuk Sesi Pagi, Tingkatan 6 dan PPKI, dan <strong>hari Isnin berikutnya</strong> bagi Sesi Petang) untuk pengesahan.</li>
+              <li>Buku Laporan Guru Bertugas Mingguan ini adalah dokumen rasmi sekolah. Semua guru wajib memastikan keselamatan dokumen ini daripada hilang dan rosak.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 9: DIREKTORI & TAGGING STAF 2027 ==================== -->
+      <section id="sec-staf" class="section-panel hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-brand-800 dark:text-emerald-400">Sumber Manusia</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Direktori & Tagging Senarai Staf Tahun 2027</h2>
+            <p class="text-xs text-slate-500">Senarai rasmi 97 warga kerja SMK Kundasang (Guru Sesi Pagi, Petang, T6, PPKI, UBK & AKP)</p>
+          </div>
+          <input type="text" placeholder="Cari nama guru / AKP / kategori..." oninput="filterCards('staf-list', this.value)" class="w-full sm:w-72 px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+        </div>
+        <div id="staf-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+    </main>
+
+    <!-- Minimalist Corporate Footer -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800 py-4 px-6 text-center text-xs text-slate-400">
+      © 2027 <strong>SMK Kundasang, P/S 105, 89308 Ranau, Sabah</strong> • Moto: <em>Berilmu Progresif</em> • SaKuRa Rise Up! & DRIFT
+    </footer>
+  </div>
+
+  <!-- ==================== JAVASCRIPT DATA & INTERACTIVITY ==================== -->
+  <script>
+    // 1. DATA: BAHAGIAN B - PENGURUSAN & PENTADBIRAN (31 JK)
+    const dataPentadbiran = [
+      { no: "1", title: "JK Pengurusan Sekolah (G7+)", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | SU: Donneliy Jaim (KB TV)", members: ["Suhadi Bin Saidi (PK HEM)", "Hasiah Kumil (PK Kokurikulum)", "Sajdi Jupin (PK Petang)", "Aniwati M. Wasnin (PK Tingkatan 6)", "Julairin Bin Sharin (Penyelaras PPKI)", "Jalisa Nasiri (KB Bahasa)", "Judah Binti Jawin (KB Sains Matematik)", "Zaiton Othman (KB Agama)", "Amran Chin Vui Keong (KB Kemanusiaan)", "Velbira Vincent (GBKSM)"] },
+      { no: "2", title: "JK Perancangan Strategik", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | SU: Siti Kamariah Lusin", members: ["Suhadi Bin Saidi (PK HEM)", "Hasiah Kumil (PK Kokurikulum)", "Sajdi Jupin (PK Petang)", "Aniwati M. Wasnin (PK Tingkatan 6)", "Semua Ketua Bidang & Ketua Panitia", "Norlianah Duali (SU Penilaian & Peperiksaan)", "Julairin Bin Sharin (SU Pembangunan)", "Masayuni Saminin (Guru Data)", "Krisstino Komis (Guru Aset)", "Siti Juriah Sani (Guru PSS)", "Velarie Sabinus (Penyelia Asrama)", "Velbira Vincent (GBKSM)", "Norazi Fitri Raimin (Pembantu Tadbir)"] },
+      { no: "3", title: "JK Pengurusan Kewangan dan Akaun Sekolah (JPKA)", role: "Pengerusi: Pengetua | SU: Norazi Fitri Raimin | N.SU: Velarie Sabinus", members: ["PK Pentadbiran, PK HEM, PK Kokurikulum, PK Petang, PK Tingkatan 6", "Semua Ketua Bidang (Jalisa Nasiri, Donneliy Jaim, Judah Jawin, Zaiton Othman, Amran Chin Vui Keong)", "Julairin Bin Sharin (SU Pembangunan & Penyelaras PKI)", "Velbira Vincent (GBKSM)", "Siti Juriah Sani (Guru PSS)", "Marziah Hamid (Penyelia Asrama)", "Krisstino Komis (Pegawai Aset Sekolah)", "Rosnanie Binti Jaliman (Penyelaras Kantin)", "Audit Dalaman: Riz Akena Alviane Albert (KWA & KWS), Hasiah Kumil (KWK)"] },
+      { no: "4", title: "JK Unit Penyelidikan & Pembangunan (R&D) / Kajian Tindakan", role: "Pengerusi: Pengetua | Timb: PK Tingkatan 6 | SU: Donneliy Jaim | N.SU: Nur Diyana Tjuman", members: ["Semua Penolong Kanan", "Semua Ketua Bidang & Ketua Panitia", "Lee Ling (Guru Tingkatan 6)", "Mohd Aqmal Md. Salleh"] },
+      { no: "5", title: "JK Latihan Dalam Perkhidmatan (LDP)", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | Penyelaras: Dewi Amelia Juliana Juaser (HRMIS)", members: ["Pen. Penyelaras: Riz Akena Alviane Albert (LDP)", "Suhadi Bin Saidi (PK HEM)", "Hasiah Kumil (PK Kokurikulum)", "Sajdi Jupin (PK Petang)", "Aniwati M. Wasnin (PK Tingkatan 6)", "Julairin Sharin (Penyelaras PPKI)", "Semua Ketua Bidang"] },
+      { no: "6", title: "JK Program Transformasi Sekolah 2025 (TS2025)", role: "Pengerusi: Pengetua | Timb I: PK Pentadbiran | Timb II: PK HEM | SU: Adrianysia Francis | Pen. SU: Mohamad Norfirdaus Yusop", members: ["Naib Pengerusi: PK Kokurikulum, PK Petang, PK Tingkatan 6 | Bendahari: Norazi Fitri Raimin", "C&M (PInTaS & OPPM): Hasiah Kumil, Rosnanie Binti Jaliman", "CPD: Dewi Amelia Juliana B. Juaser", "PLC (LW, TS, PC): Jalisa Nasiri", "LDP: Riz Akena Alviane Albert", "Pembangunan Website: Sajdi Jupin", "Jalinan & Jaringan: Judah Binti Jawin", "Kolokium/Pameran: Amran Chin Vui Keong", "Pembangunan Murid: Velbira Vincent, Wennari Mariuh", "PAK21/Amalan Terbaik: Japlee B. Bakok", "Galeri Media: Zim @ Al Zubir Rusinin, Mohd Hamzan Jainudin"] },
+      { no: "7", title: "JK Pengurusan Maklumat dan Data Sekolah", role: "Pengerusi: Jollity Bin Bollah (Pengetua) | Timb: Norbert Miadin (PKP) | SU: Masayuni Saminin | Timb SU: Almysriah Alim", members: ["Data APDM (idMe): Masayuni Saminin", "Data SSDM: Joefreddie L. Jamirin", "Data SMA: Velarie Sabinus", "Data IBKS: Zim @ Al Zubir Rusinin", "Guru Aset: Krisstino Komis & Pradeshing P. Limbu", "GBKSM: Velbira Vincent | Data SSQS & DELIMa: Gary Binjumin", "HRMIS & BRP: Velarie Sabinus | eOperasi & ePrestasi: PK Pentadbiran | ePangkat: Pengetua", "Keberadaan Guru: Tham Kok Sing | PKI: Julairin Bin Sharin | SKPM: Julley Foo", "eSPBT: Luzinah Gumbaris & Tuesdilinah Kekijin"] },
+      { no: "8", title: "JK Teknologi, Multimedia & Seranta", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | Penyelaras: Gary Binjumin | SU: Almysriah Binti Alim", members: ["Bendahari: Norazi Fitri Raimin (KPT)", "PK HEM, PK Kokurikulum, PK Petang, PK Tingkatan 6", "Semua Ketua Bidang & Ketua Panitia", "Siti Juriah Sani (Guru PSS)", "Dewi Amelia Juliana Binti Juaser (HRMIS)", "Riz Akena Alviane Albert (SU LDP)"] },
+      { no: "9", title: "JK Pembangunan dan Infrastruktur", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | SU: Julairin Bin Sharin | Timb SU: Fauzi Moksin", members: ["Semua Penolong Kanan & Ketua Bidang", "Ketua Warden Asrama", "Pengerusi Kelab Staf", "Ketua Pembantu Makmal", "Pradeshsing Padamlal Limbu", "Tham Kok Sing"] },
+      { no: "10", title: "JK Dokumentasi Digital Sekolah", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | SU: Zim @ Al Zubir Rusinin | Timb SU: Mary Miki", members: ["PK HEM, PK Kokurikulum, PK Petang, PK Tingkatan 6 & Semua Ketua Bidang", "Norazi Fitri Raimin (Pejabat)", "One Page Report (OPR): Siti Juriah Sani, Liberia Inggam, Fretha Foo", "Google Drive & Google Photo: Amran Chin, Al-Zubir Rusinin", "eRPH: Gary Binjumin"] },
+      { no: "11", title: "JK Ekosistem Kondusif Sektor Awam (EKSA)", role: "Pengerusi: Pengetua | Timb: PK HEM | Penyelaras: Velarie Sabinus | SU: Francine John", members: ["PK Pentadbiran, PK Kokurikulum, PK Petang, PK Tingkatan 6 & Semua Ketua Bidang", "Marziah Hamid (Asrama), Wennari Mariuh (Bilik UBK), Siti Juriah Sani (PSS)", "Mariana John (PPKI), Lee Ling (Tingkatan 6), Riz Akena & Siti Fatimah J. Saliun (Bilik Guru)", "Lydiana Zainal (Makmal Sains), Japlee Bakok (Dewan Besar), Shirah Amirah Waideh (Balai Tidong)", "Nur Shahirah Jamaludin (Pengurusan Bilik Darjah), Kontraktor Pembersihan (Balai Ranahon)"] },
+      { no: "12", title: "JK Sebut Harga (Pembuka, Teknikal & Pemilihan)", role: "12.1 Pembuka: PK Petang (P), Velarie Sabinus (SU), Zaiton Othman, Jalisa Nasiri", members: ["12.2 Teknikal/Analisis: PK Tingkatan 6 (P), Marziah Hamid (SU), Donneliy Jaim, Judah Binti Jawin, Amran Chin", "12.3 Pemilihan/Keputusan: Pengetua (P), PK Pentadbiran (Timb), Norazie Fitri Raimin (SU), PK HEM, PK Kokurikulum, Julairin Bin Sharin"] },
+      { no: "13", title: "JK Kebitaraan Sekolah", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | Penyelaras: PK Petang | SU: Noor Faizah Aziz", members: ["PK HEM, PK Kokurikulum, PK Tingkatan 6, Penyelaras PPKI & Semua Ketua Bidang", "Marziah Hamid (Penyelia Asrama)", "Velbira Vincent & Wennari Mariuh (GBKSM)", "Alzubir Rusinin (SU PIBG)"] },
+      { no: "14", title: "JK Siar Raya", role: "Pengerusi: Pengetua | Timb: PK HEM | SU: Haidis Bin Samin | N.SU: Velbira Vincent", members: ["Guru Bertugas Mingguan (Sesi Pagi, Sesi Petang & Tingkatan 6)", "Holorid Mujih (Peralatan/Aset PA Sistem Pejabat)", "Mohd Iffat Aiman Sabilin", "Velbira Vincent & Wennari Mariuh (Bilik Siaraya Sekolah)", "Alzubir Rusinin (Teknikal)"] },
+      { no: "15", title: "JK Pelibatan Ibu Bapa dan Komuniti (PIBK)", role: "Pengerusi: Pengetua | Timb 1: PK HEM | Timb 2: PK Petang | SU: Al-Zubir Rusinin | Timb SU: Almysriah Alim", members: ["Mohamad Norfirdaus Yusop (Pengurusan Asrama)", "Kadir Yadim (Polis)", "Aldrina Natashia Augustus (Hospital)", "Floren Aban (Akhbar, Radio & TV)", "Velbira Vincent & Wennari Mariuh (Institusi Pendidikan)"] },
+      { no: "16", title: "JK Penilaian Bersepadu Pegawai Perkhidmatan Pendidikan (PBPPP)", role: "Pengerusi: Pengetua | SU: PK Pentadbiran | Urusetia: Norazi Fitri Raimin", members: ["PK HEM", "PK Kokurikulum", "PK Petang", "PK Tingkatan 6", "Penyelaras PKI"] },
+      { no: "17", title: "JK Bencana Alam", role: "Pengerusi: Pengetua | Timb: PK HEM | SU: PK Pentadbiran | N.SU: Zim @ Al Zubir Rusinin", members: ["Semua Penolong Kanan, Julairin Bin Sharin (PPKI) & Semua Ketua Bidang", "Joefreddie L. Jamirin & Rohinin Shapi (Ketua Guru Disiplin Pagi/Petang)", "Velbira Vincent (GBKSM), Mohamad Norfirdaus Yusop (Ketua Warden), Velarie Sabinus (Penyelia Asrama)", "Guru 3K: Noryanti Kahar, Aldrina Natashia Augustus, Kadir Yadim", "Luzinah Gumbaris (SPBT), Marziah Hamid (AKP), YDP PIBG, Kontraktor Pembersihan & Keselamatan"] },
+      { no: "18", title: "Penyelaras Bilik Khas & Papan Kenyataan", role: "Penyelaras Bilik Utama, Makmal, Bengkel, Stor & Papan Kenyataan", members: ["Bilik Guru: Riz Akena (Rafflesia), Siti Fatimah J. Saliun (Kenanga), Lee Ling (Tingkatan 6)", "Koperasi: Jecklin Ishak & Riz Akena | PSS: Siti Juriah Sani & Ujiah Sabin (T6)", "Bilik Darjah: Siti Atiqah (B), Fairuzi (C), Ginus (E), Fauzi (T6), Liberia (PPKI)", "Makmal Sains 1-3: Jiffrine R. Justine & Pembantu Makmal | Bengkel RBT: Doreen Wong | Masakan/Jahitan: Shirah Waideh", "Surau: Rohinin Shapi | BTT: Joefreddie | Bilik UBK & Siaraya: Velbira & Wennari | Kantin: Rosnanie Jaliman", "Kesihatan: Aldrina & Siti Atiqah | SPBT/BOSS: Luzinah | PSV: Rosnanie | Muzik: Nur Shahirah | Dokumentasi: Deavie", "Dewan Gemilang: Japlee Bakok | Balai Tidong: Shirah Waideh | Stor: Fairuzi (Kokum), Joefreddie (PJK), Donneliy (Pertanian), Holorid (Pejabat)"] },
+      { no: "19", title: "JK myPortfolio PKSA", role: "Penyelarasan Deskripsi Tugas & Fail Meja Warga Sekolah", members: ["Pengetua, Semua Penolong Kanan, Ketua Bidang, Ketua Panitia dan Ketua Pembantu Tadbir"] },
+      { no: "20", title: "JK Buku Pengurusan Sekolah", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | SU: Rohana Binti Rusian | Pen. SU: Gary Binjumin", members: ["Naib Pengerusi: PK HEM, PK Kokurikulum, PK Petang, PK Tingkatan 6, Penyelaras PKI", "Bendahari: Norazi Fitri Raimin", "Semua Ketua Bidang, Velbira Vincent (GBK)", "Jecklin Ishak (SU Kurikulum), Siti Atiqah Mohmad Joefrey (SU HEM), Riz Akena A. Albert (SU Kokurikulum)", "Holorid Majid & AKP (Mencetak dan Binding)"] },
+      { no: "21", title: "JK Kuaters Guru & AKP", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | SU: Jalisa Nasiri (Flat Guru) | N.SU: Velarie Sabinus (Rumah AKP)", members: ["Semua Penolong Kanan", "Ketua Pembantu Tadbir"] },
+      { no: "22", title: "JK Persatuan Ibu Bapa dan Guru (PIBG)", role: "Penasihat: Pengetua | YDP: Japili Bin Madi | Timb: Erniewati Binti Mading | SU: Zim @ Al Zubir Rusinin | Pen. SU: Ujiah Sabin | Bendahari: Shirah Amirah Waideh", members: ["Juru Audit: Riz Akena Alviane Albert", "Disiplin & Keselamatan: Kadir Yadim & Erniewati Mading | Kebajikan & Kesihatan: Dewi Amelia, Aldrina, Pn. Mary & Pn. Nancy", "HEM & Sahsiah: Suhadi Saidi, YDP, NYDP, Ketua Zon | Pembangunan: Julairin Sharin, Riz Akena", "Sukan: Pn. Jalihah, Hasiah Kumil, Janury Sinteh | Lawatan: Rosnanie, Jaimah, Pn. Nancy | Kerohanian: Rohinin, Justinah", "Permuafakatan: Norbert Miadin, Sajdi Jupin | Kesenian: Nur Shahirah, Nur Hashimah, Nancy | PIBKS: Amran Chin, Siti Kamariah", "Ketua Zon 1–5: Faizal Kapin (Z1), Siti Azrinah & Norhasimah (Z2), Mary Jaime & Nancy (Z3), Jalihah (Z4), Jcmarrie Yusof (Z5 Pekan)"] },
+      { no: "23", title: "JK Kelab Staf Sekolah (KSS)", role: "Penaung: Pengetua | Penasihat: PK Pentadbiran | Pengerusi: Mohd Aqmal Md Salleh | Timb 1: Mh Faizaz Suhaibul | Timb 2: Velarie Sabinus", members: ["SU: Nor Azrina Juhailin | Timb SU: Masayuni Saminin | Bendahari: Norazie Fitri Raimin | Timb Bendahari: Aldrina N. Augustus", "AJK Kebajikan: Siti Atiqah, Norliana & Siti Aiwa", "AJK Jamuan: Riz Akena, Rohana, Shirah Waideh, Siti Salminie, Yatisah, Lydiana Zainal", "AJK Keraian & Publisiti: Velbira, Wennari, Nor Suhadah, Angeline, Nur Diyana", "AJK Sukan: Joefreddie Jamirin, Ristommoyo Tain | Bilik Sejahtera: Siti Fatimah, Doreen Wong, Mohd Aqmal, Joudick"] },
+      { no: "24", title: "JK Acara Rasmi Sekolah", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | SU: Helen Sitan | N.SU: Dewi Amelia Juliana Juaser", members: ["Mesyuarat Staf: Nor Azrina Juhailin | Olahraga: Fairuzi Sakimin | Merentas Desa & 1M1S: Nor Suhadah Sutail", "MAKeM & Hari Bertemu Pelanggan: Nur Maria James | Karnival Seni & Bahasa: Jalisa Nasiri & Luzinah Gumbaris", "Bulan Kemerdekaan: Shirah A. Waideh | Minggu STEM: Rohana Rusian | Kem Membaca: Siti Juriah Sani", "Kem Motivasi: Velbira Vincent | Kem Kepimpinan: Dewi Amelia | Hari Guru: Noryanti Kahar, Ujiah Sabin, Angeline Liji", "Perkhemahan: Noor Faizah Aziz | Anugerah Kokum: Norlianah Duali | Penyerahan Slip SPM: Siti Kamariah Lusin", "Penghayatan Nilai Islam/Murni: Zaiton Othman & Donneliy Jaim | Pendaftaran T1: Sajdi Jupin, Krisstino Komis, Ajisah Merin"] },
+      { no: "25", title: "JK Pengurusan Aset Kerajaan (JKPAK) & Stor", role: "Pengerusi: Pengetua (LPPA) | Timb: PK Pentadbiran | SU: Krisstino Komis (Pegawai Aset) | N.SU: Norazi Fitri Raimin", members: ["PP Pejabat: Velarie Sabinus, Francine John, Mohd Iffat Aiman Sabilin | PP Kemudahan: Julairin Sharin", "PP Flat & Rumah AKP: Jalisa Nasiri & Velarie Sabinus | Makmal Sains: Judah Jawin & Jifrine Justin", "PP VOTEK: Doreen Wong & Donneliy Jaim | Kokurikulum: Riz Akena | PJ & Sains Sukan: Fairuzi | ICT: Gary Binjumin", "Asrama: Marziah Hamid & Japlee Bakok | PPKI: Pradeshsing | T6: Norizan Hj. Adam", "LPPA: Amran Chin & Sajdi Jupin | Pemverifikasi Stok: Aniwati M. Wasnin & Jalisa Nasiri | PPK: Suhadi Saidi & Hasiah Kumil", "Pegawai Penerima Aset: Mohd Iffat Aiman Sabilin, Holorid Mujih, Francine John"] },
+      { no: "26", title: "JK SKPM", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | SU: Julley Foo | N.SU: Nor Suhadah Sutail", members: ["Standard 1 (Kepemimpinan): Norbert Miadin, Sajdi Jupin", "Standard 2 (Pengurusan Organisasi): Suhadi Bin Saidi, Hasiah Kumil, Aniwati M. Wasnin", "Standard 3.1 (Kurikulum): Norbert Miadin, Donneliy, Jalisa, Zaiton, Judah, Amran Chin, Mary Miki", "Standard 3.2 (HEM): Suhadi Saidi, Jaimah Waly, Kadir Yadim, Joefreddie L. Jamirin, Ujiah Sabin", "Standard 3.3 (Kokurikulum): Hasiah Kumil, Riz Akena, Siti Juriah Sani, Fairuzi Sakimin, Fauzi Moksin", "Standard 4 (PdP): Norbert Miadin, Zaiton Othman, Adrianysia Francis, Floren J. Aban"] },
+      { no: "27", title: "JK Pengurusan SKT & LNPT AKP (HRMIS)", role: "Pengerusi: Pengetua | SU: PK Pentadbiran | Urusetia: Velarie Sabinus (AKP)", members: ["PK HEM", "PK Kokurikulum", "PK Petang"] },
+      { no: "28", title: "JK Penyelaras Kerja Kontraktor Pembersihan", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | Penyelaras: PK HEM | Pen. Penyelaras: PK Kokurikulum", members: ["Penyelaras PPKI", "Adrianysia Francis", "Aldrina Natasha Augustus (Guru Kesihatan)", "Velarie Sabinus", "Kontraktor Pembersihan"] },
+      { no: "29", title: "JK Penyelaras Kerja Kontraktor Keselamatan", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | Penyelaras: PK Petang | Pen. Penyelaras: PK Tingkatan 6", members: ["Joefreddie L. Jamirin (Ketua Guru Disiplin Pagi)", "Rohinin Shapi (Ketua Guru Disiplin Petang)", "Kadir Yadim (Guru Keselamatan)", "Mohamad Norfirdaus Yusop (Ketua Warden Asrama)", "Kontraktor Keselamatan"] },
+      { no: "30", title: "JK Perhimpunan Rasmi Sekolah", role: "Pengerusi: Pengetua | Timb 1: PK HEM | Timb 2: PK Petang | Penyelaras: Velbira Vincent (Pagi) | Pen: Wennari Mariuh (Petang)", members: ["Joefreddie Jamirin & Rohinin Shapi (Ketua Guru Disiplin)", "Dewi Amelia Juaser (Pengawas Sekolah)", "Ujiah Sabin (Unit HEM Tingkatan 6)", "Angeline Liji (SU HEM PPKI)", "Semua Guru Bertugas Mingguan (Pagi, Petang, Tingkatan 6 & PPKI)"] },
+      { no: "31", title: "JK Penilaian Kompetensi & Literasi (PKL) & Pengurusan Pejabat", role: "PKL: Pengetua (P), PK Pentadbiran (Timb), Judah Jawin (Penyelaras), Jalisa Nasiri (Pen), Julley Foo (SU), Nor Suhadah (Pen. SU)", members: ["AJK PKL: Japlee Bakok, Tuesdilinah Kekijin, Shirah Amirah Waideh, Doreen Wong", "Pengurusan Pejabat: Marziah Hamid (Ketua Kerani, KWA & KWS), Norazie Fitri Raimin (Kerani Kewangan & KWK)", "Velarie Sabinus (HRMIS & BRP), Francine John (Stor, Bilik Fail, Sijil/Jadual 3)", "Holorid Mujih (Percetakan & Stor), Mohd Iffat Aiman Sabilin & Tham Kok Sing (Kenderaan/Percetakan/Stor)"] }
+    ];
+
+    // 2. DATA: BAHAGIAN C - KURIKULUM (21 JK)
+    const dataKurikulum = [
+      { no: "1", title: "JK Kurikulum Sekolah", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | SU: Jecklin Ishak | N.SU: Deavie Binius", members: ["PK HEM, PK Kokurikulum, PK Petang, PK Tingkatan 6, Penyelaras PPKI, Semua Ketua Bidang & Ketua Panitia", "Penyelaras Akademik: Krisstino Komis (T1), Almysriah Alim (T2), Dewi Amelia (T3), Jecklin Ishak (T4), Siti Kamariah Lusin (T5 PILBA+), Mary Miki (T6)", "SU Peperiksaan & PBD: Norlianah Duali & Joudick Mickey", "SU Jadual Waktu: Al-Zubir Rusinin (K), Joefreddie (Pagi), Mohd Aqmal (Petang), Floren J. Aban (T6), Mariana John (PPKI)", "Siti Juriah Sani (Guru PSS/Media), Velbira Vincent & Wennari Mariuh (GBKSM)"] },
+      { no: "2", title: "JK Bidang Panitia & Mata Pelajaran (Perdana)", role: "Ketua Bidang: Jalisa Nasiri (Bahasa), Donneliy Jaim (TekVok), Judah Jawin (Sains Mat), Zaiton Othman (Agama), Amran Chin (Kemanusiaan)", members: ["Bahasa: Leora Jauti (BM), Helen Sitan (BI), Luzinah Gumbaris (BKD), Jaimah Waly (KMK)", "Kemanusiaan: Almysriah Alim (Sejarah), Suriyati Jasli (Geografi), Nor Suhadah Sutail (PJPK), Rosnanie Jaliman (PSV), Nur Shahirah Jamaludin (Muzik), Fairuzi Sakimin (Sains Sukan), Jaimah Waly (Pend. Moral)", "TekVok: Doreen Wong (RBT), Shirah Amirah Waideh (SRT), Riz Akena Alviane Albert (Perniagaan, Ekonomi & Prinsip Perakaunan), Donneliy Jaim (Pertanian)", "Sains & Matematik: Gary Binjumin (Biologi), Jecklin Ishak (Fizik), Deavie Binius (Kimia), Haidis Samin (Matematik), Norlianah Duali (Mat. Tambahan), Rohana Rusian (Sains Teras)", "Agama: Mohamad Norfirdaus Yusop (Pend. Islam), Noryanti Kahar (Bahasa Arab), Rohinin Shapi (KKQ & Penyelaras KAA)"] },
+      { no: "3", title: "JK Melindungi Masa Instruksional (MMI)", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | SU: Judah Binti Jawin | N.SU: Noryanti Kahar", members: ["PK Petang, PK Tingkatan 6, Penyelaras PPKI", "Semua Ketua Bidang (Jalisa Nasiri, Amran Chin, Donneliy Jaim, Zaiton Othman)", "SU Jadual Waktu: Al-Zubir Rusinin (K), Joefreddie L. Jamirin, Mohd Aqmal Md Salleh, Floren J. Aban, Mariana John"] },
+      { no: "4", title: "JK Unit Pentaksiran dan Peperiksaan (UPP)", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | SU: Norlianah Duali | N.SU: Joudick Mickey", members: ["Semua Ketua Bidang | SU PBD: Norlianah Duali & Joudick Mickey", "SU SPM: Deavie Binius | SU STPM: Fretha Foo | Kerja Kursus T6: Ristommoyo Tain", "Analisis SPM: Gary Binjumin | Analisis Dalaman T1-5: Sajdi Jupin", "PEKA: Adrianysia Francis | PAFA: Rohinin Shapi | UBBM: Leora Jauti | UBBI: Helen Sitan", "Jadual Peperiksaan: Nur Maria James (T1&2), Jaimah Waly (T3), Gary Binjumin (T4&5), Floren John (T6)"] },
+      { no: "5", title: "JK Program DTP (Murid Fokus)", role: "Pengerusi: Pengetua | Timb 1: PK Pentadbiran | Timb 2: PK HEM | SU: Velbira Vincent | N.SU: Siti Kamariah Lusin", members: ["Semua Ketua Bidang & Ketua Panitia", "Guru Mata Pelajaran (MP Fokus)", "Masayuni Saminin (Guru Penyelaras Data Murid)"] },
+      { no: "6", title: "JK Headcount (MyTARGET)", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | Penyelaras: Jecklin Ishak | SU: Julley Foo | N.SU: Velbira Vincent", members: ["PK Petang, PK Tingkatan 6, Penyelaras PPKI", "Semua Ketua Bidang, Ketua Panitia & Guru Mata Pelajaran", "Penyelaras Akademik T1–T6: Krisstino Komis, Almysriah Alim, Dewi Amelia, Jecklin Ishak, Siti Kamariah Lusin, Mary Miki"] },
+      { no: "7", title: "JK Induk Pentaksiran Bilik Darjah (PBD)", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | Penyelaras: Norlianah Duali | Pen: Joudick Mickey", members: ["Donneliy Jaim (Latihan), Amran Chin (Penataran), Jalisa Nasiri (Pementoran), Judah Jawin (Pemantauan), Zaiton Othman (Pengesanan)", "Semua Ketua Panitia & JU Utama Setiap Mata Pelajaran", "Joefreddie L. Jamirin (Guru Disiplin & KP PJPK)", "Velbira Vincent & Wennari Mariuh (PPsi) | Masayuni Saminin (Data Murid)"] },
+      { no: "8", title: "JK Pusat Sumber Sekolah dan Multimedia (PSSM)", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | Penyelaras: Siti Juriah Sani | Pen: Adrianysia Francis | SU: Yatisah Dusain | N.SU: Nor Suhadah Sutail", members: ["PK Petang, PK Tingkatan 6, Semua Ketua Bidang & Ketua Panitia", "Siti Salminie Ramlin (T6)", "Japlee Bakok (STEM In Library)", "Francine John (AKP) & Pengawas PSS"] },
+      { no: "9", title: "JK Profesional Learning Community (PLC)", role: "Pengerusi: Jollity Bin Bollah (Pengetua) | Timb: Norbert Miadin (PKP) | SU: Luzinah Gumbaris | N.SU 1: Angeline Liji | N.SU 2: Floren Aban", members: ["Semua Penolong Kanan, Ketua Bidang & Ketua Panitia", "Jalisa Nasiri (Mentor)", "Riz Akena Alviane Albert (SU LDP)", "Francine John (AKP)"] },
+      { no: "10", title: "JK Semakan Latihan Murid", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | Penyelaras: Amran Chin | Pen: Donneliy Jaim | SU: Shirah Amirah Waideh | N.SU: Doreen Wong", members: ["PK Petang, Semua Penolong Kanan, Ketua Bidang, Ketua Panitia, Penyelaras Tingkatan & Semua Guru Mata Pelajaran"] },
+      { no: "11", title: "JK Pengurusan Buku Rekod Mengajar Guru (eRPH)", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | SU: Gary Binjumin | N.SU: Mohd Aqmal Md Salleh", members: ["PK Petang, PK Tingkatan 6, Penyelaras PPKI", "Dokumentasi & Laporan: Judah Binti Jawin, Zaiton Binti Othman", "Latihan & Penataran: Amran Chin Vui Keong, Aniwati M. Wasnin, Liberia Inggam, Sajdi Jupin"] },
+      { no: "12", title: "JK Jadual Waktu dan Guru Ganti", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | SU: Al-Zubir Rusinin (K)", members: ["Joefreddie L. Jamirin (Pagi), Mohd Aqmal Md Salleh (Petang), Floren John Aban (Tingkatan 6), Mariana John (PPKI)", "Semua Ketua Bidang, Aniwati Wasnin (T6), Norlianah Duali (Petang)"] },
+      { no: "13", title: "JK MBMMBI", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | Penyelaras: Jalisa Nasiri | SU: Leora Jauti | N.SU: Dewi Amelia J. Juaser", members: ["Guru BM: Ajisah Merin, Siti Juriah Sani, Tuesdilinah Kekijin, Nor Azrina Juhailin", "Guru BI: Helen Sitan, Masayuni Saminin, Joudick Mickey, Siti Fatimah J. Saliun", "HIP: Jcmarrie Yusof | KP KMK: Norizan Adam | Semua Guru Mengajar BM & BI"] },
+      { no: "14", title: "JK Pengurusan Makmal Sains", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | Penyelaras: Judah Binti Jawin | SU: Jiffrine R. Justin | N.SU: Lydiana Zainal", members: ["Semua Pembantu Makmal", "Semua Guru Sains Teras, Fizik, Kimia & Biologi"] },
+      { no: "15", title: "JK Pengurusan Bengkel RBT & SRT", role: "Pengerusi: Jollity Bin Bollah (Pengetua) | Timb: Norbert Miadin (PKP) | Penyelaras: Donneliy Jaim | SU: Shirah Amirah Waideh | N.SU: Siti Aiwa Jailin", members: ["Semua Guru RBT / MPV"] },
+      { no: "16", title: "JK Pencerapan", role: "Pengerusi: Pengetua | Timb 1: PK Pentadbiran | Timb 2: PK Petang | SU: Zaiton Othman | N.SU: Nur Maria James", members: ["Semua Penolong Kanan, Ketua Bidang & Ketua Panitia", "Jecklin Ishak (SU Kurikulum)", "Julley Foo (SU SKPM)"] },
+      { no: "17", title: "JK Penyelarasan Fail Panitia", role: "Pengerusi: Pengetua | Timb 1: PK Pentadbiran | Timb 2: PK T6 | Timb 3: Penyelaras PPKI | Penyelaras: Amran Chin | SU: Deavie Binius", members: ["Semua Ketua Bidang & Ketua Panitia", "Norlianah Duali (SU SKPM), Adrianysia Francis (SU TS25), Aniwati M. Wasnin (T6), Liberia Inggam (PPKI)"] },
+      { no: "18", title: "JK PAK21", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | Naib Pengerusi: Semua PK & Penyelaras PPKI", members: ["Persekitaran Sekolah: Judah Jawin, Siti Juriah, Gary Binjumin, Ujiah Sabin, Velbira Vincent, Wennari Mariuh", "Teknologi Maklumat: Donneliy Jaim, Siti Salminie Ramlin", "Paparan Hasil Kerja: Jalisa Nasiri, Semua KP, Yatisah Dusain, Hasini Marimin", "Susun Atur Bilik Darjah: Nur Shahirah Jamaluddin, Penyelaras Tingkatan, Guru Kelas, Ujiah Sabin", "Pedagogi Guru: Ustazah Zaiton Othman, Semua KP, Mary Miki", "i-THINK/KiLT/kIDT: Leora Jauti (Perdana), Angeline Liji (PKI), Margaret Mugin (T6)", "Penerapan KBAT: Amran Chin, Semua KB & KP, Justinah Idang | Kokurikulum: Riz Akena, Fauzi Moksin"] },
+      { no: "19", title: "JK Pengurusan SEGAK", role: "Pengerusi: Pengetua | Timb 1: PK Pentadbiran | Timb 2: PK Petang | Penyelaras: Amran Chin | SU: Fairuzi Sakimin | N.SU: Nor Suhadah Sutail", members: ["Semua Guru Mata Pelajaran PJPK"] },
+      { no: "20", title: "JK Penyelaras Program Jaringan Kecemerlangan SPM", role: "Pengerusi: Pengetua | Timb 1: PK Pentadbiran | Timb 2: PK HEM | Penyelaras: Siti Kamariah Lusin | SU: Velbira Vincent | Bendahari: Velarie Sabinus", members: ["Semua Ketua Bidang, Ketua Panitia & Guru Mata Pelajaran Terlibat"] },
+      { no: "21", title: "JK KBAT", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | Penyelaras: Judah Jawin", members: ["Penyelia KBAT: Norbert Miadin (Kurikulum), Suhadi Saidi (HEM), Hasiah Kumil (Kokum)", "Penyelia Bidang: Jalisa Nasiri (Bahasa), Donneliy Jaim (TekVok), Amran Chin (Kemanusiaan), Judah Jawin (Sains Mat), Zaiton Othman (Agama), Aniwati M. Wasnin (T6)", "Semua Ketua Panitia, Ketua Unit HEM, Ketua Unit Kokurikulum & Ketua Kerani"] }
+    ];
+
+    // 3. DATA: PEMERIKSA BRMG 2027 (83 GURU)
+    const dataBRMG = [
+      { pemeriksa: "PENGETUA (En. Jollity Bin Bollah)", count: 10, gurus: ["Norbert Miadin", "Suhadi B. Saidi", "Hasiah Kumil", "Sajdi Jupin", "Aniwati M. Wasnin", "Julairin Sharin", "Ujiah Sabin", "Fauzi Moksin", "Mary Miki", "Velbira Vincent"] },
+      { pemeriksa: "PK PENTADBIRAN (En. Norbert Miadin)", count: 6, gurus: ["Amran Chin", "Donneliy Jaim", "Jalisa Nasiri", "Judah Jawin", "Zaiton Othman", "Suriyati Barantis"] },
+      { pemeriksa: "PK PETANG (En. Sajdi Jupin)", count: 8, gurus: ["Ajisah Merin", "Japlee Bakok", "Joudick Mickey", "M. Aqmal Md Salleh", "Nor Suhadah Sutail", "Nur Maria James", "Tuesdilinah Kekijin", "Wennari Mariuh"] },
+      { pemeriksa: "PK TINGKATAN 6 (Pn. Aniwati M. Wasnin)", count: 16, gurus: ["Chong Helly", "Floren Aban", "Fretha Foo", "Hasini Marimin", "Hejini Majid", "Jaiman Masirin", "Justinah Idang", "Kadir Yadim", "Lee Ling", "Margaret Mugin", "Mh Faizaz Suhaibul", "Norizan Adam", "Nur Diyana Tjuman", "Ristommoyo Tain", "Siti Juhaidah Sani", "Siti Salminie Ramlin"] },
+      { pemeriksa: "PPKI (En. Julairin Sharin)", count: 5, gurus: ["Angeline Liji", "Liberia Inggam", "Mariana John", "Pradeshsing P.L.", "Yatisah Dusain"] },
+      { pemeriksa: "KB SAINS & MATEMATIK (Pn. Judah Jawin)", count: 9, gurus: ["Adrianysia Francis", "Deavie Binius", "Gary Binjumin", "Haidis Samin", "Jecklin Ishak", "Julley Foo", "Norlianah Duali", "Rohana Rusian", "Zim @ Al-Zubir Rusinin"] },
+      { pemeriksa: "KB KEMANUSIAAN (En. Amran Chin)", count: 9, gurus: ["Almysriah Alim", "Fairuzi Sakimin", "Jaimah Waly", "Joefreddie L. Jamirin", "Krisstino Komis", "Noor Faizah B. Aziz", "Nur Shahirah J.", "Rosnanie Jaliman", "Siti Kamariah Lusin"] },
+      { pemeriksa: "KB AGAMA (Ustzh. Zaiton Othman)", count: 5, gurus: ["Aldrina N. Augustus", "Mohd. Norfirdaus Y.", "Noryanti Kahar", "Rohinin Shapi", "Siti Atiqah M. Joefrey"] },
+      { pemeriksa: "KB BAHASA (Pn. Jalisa Nasiri)", count: 10, gurus: ["Dewi Amelia J. Juaser", "Delimah Maradan", "Helen Sitan", "Jcmarrie Yusof", "Leora Jauti", "Luzinah Gumbaris", "Masayuni Saminin", "Nor Azrina Juhailin", "Siti Fatimah J. Saliun", "Siti Juriah Sani"] },
+      { pemeriksa: "KB TEKNIK & VOKASIONAL (Pn. Donneliy Jaim)", count: 5, gurus: ["Doreen Wong", "Ginus Sumail", "Riz Akena A. Albert", "Shirah Amirah Waideh", "Siti Aiwa Jailin"] }
+    ];
+
+    // 4. DATA: BAHAGIAN D - HEM (23 JK)
+    const dataHEM = [
+      { no: "1", title: "JK Pengurusan Hal Ehwal Murid", role: "Pengerusi: Pengetua | Timb: PK HEM | SU: Siti Atiqah Binti Mohmad Jeofrey | Pen. SU: Delimah Maradan | Bendahari: Marziah Binti Hamid", members: ["Naib Pengerusi: PK Pentadbiran, PK Kokurikulum, PK Petang, PK Tingkatan 6", "Jeofreddie Lifson Jamirin (Disiplin), Ristommoyo Tain (Lembaga Disiplin), Mohd Norfirdaus Yusop (Sahsiah)", "Dewi Amelia Juaser (Perwakilan Murid), Haidis Samin (Pendaftaran & Rekod), Velbira Vincent (UBK & Perhimpunan)", "Jaimah Waly (Bantuan & Kebajikan), Aniwati Binti M. Wasnin (Asrama), Luzinah Gumbaris (SPBT)", "Rosnanie Jaliman (Kantin), Fairuzi Sakimin (PPDa), Nur Shahirah Jamaludin (Bilik Darjah)", "Masayuni Saminin (Kehadiran/APDM/idMe), Siti Atiqah Mohmad Jeofrey (3K), Aldrina Natashia Augustus (Kesihatan)", "Adrianysia Francis (Kebersihan), Kadir Yadim (Keselamatan), Julley Foo (Denggi), Wennari Mariuh (Murid Cicir)"] },
+      { no: "2", title: "JK Disiplin Murid", role: "Pengerusi: Pengetua | Timb: PK HEM | SU: Jeofreddie Liefson Jamirin (Ketua Guru Disiplin) | Pen. SU 1: Jcmarrie Yusof | Pen. SU 2: Mohd Norfirdaus Yusop", members: ["Ketua Guru Disiplin Petang: Rohinin Shapi", "Velbira Vincent (GBKSM)", "Noor Faizah Abd Aziz, Kadir Yadim, Japlee Bakok, Ujiah Sabin, Pradeshsing P. Limbu, Shirah A. Waideh"] },
+      { no: "3", title: "Lembaga Disiplin Murid", role: "Penaung: Pengetua | Penasihat: PK HEM, PK Pentadbiran, PK Kokurikulum, PK Petang, Penyelaras PPKI | SU: Joefreddie Jamirin", members: ["Jcmarrie Yusof", "Kadir Yadim", "Rohinin Shapi", "Velbira Vincent (GBKSM)", "Wennari Mariuh (GBKSM)"] },
+      { no: "4", title: "JK Pembangunan Sahsiah Murid", role: "Pengerusi: Pengetua | Timb: PK HEM | SU: Mohd Norfirdaus Yusop | Pen. SU: Delimah Maradan", members: ["Velbira Vincent & Wennari Mariuh (GBKSM)", "Noor Faizah Binti Aziz, Ujiah Sabin", "Dewi Amelia Juaser (Pengawas Sekolah), Angeline Liji (PPKI)", "Catatan: SEMUA GURU ADALAH GURU DISIPLIN"] },
+      { no: "5", title: "JK Majlis Perwakilan Murid (Pengawas & Ketua Kelas)", role: "Pengerusi: Pengetua | Timb: PK HEM | Penyelaras: Dewi Amelia Juaser | Pen. Penyelaras: Nur Shahirah Jamaludin", members: ["Siti Juriah Sani", "Aldrina Natasha Augustus"] },
+      { no: "6", title: "JK Pendaftaran dan Rekod (Keluar Masuk Murid)", role: "Pengerusi: Pengetua | Timb: PK HEM | Penyelaras: Haidis Samin | SU: Almysriah Binti Alim | Bendahari: Ketua Kerani", members: ["Penyelaras Tingkatan: Krisstino Komis (T1), Almysriah Alim (T2), Dewi Amelia (T3), Jecklin Ishak (T4), Siti Kamariah Lusin (T5), Fretha Foo (T6), Angeline Liji (PPKI)", "Francine John, Yatisah Dusain & Semua Guru Kelas"] },
+      { no: "7", title: "Unit Bimbingan dan Kaunseling", role: "Pengerusi: Pengetua | Timb: PK HEM | SU: Velbira Vincent (GBKSM) | Pen. SU: Wennari Mariuh (GBKSM)", members: ["Margaret Mugin (T6)", "Angeline Liji (PPKI)", "Semua Guru Kelas"] },
+      { no: "8", title: "JK Bantuan dan Kebajikan Murid", role: "Pengerusi: Pengetua | Timb: PK HEM | SU: Jaimah Waly | Naib SU: Siti Aiwa Jailin", members: ["Jaimah Waly (Takaful, Insurans Berkelompok, Biasiswa Yayasan Sabah)", "Siti Aiwa Jailin (BKP) | Siti Juhaidah Sani (BKPU T6)", "Leora Jauti (KWAPM) | Hejini Majid (KWAPM T6) | Noryanti Kahar (Zakat)", "Siti Juriah Sani (Bantuan Pakaian Beruniform) | Nor Suhadah Sutail & Doreen Wong (BAP)", "Ristommoyo Tain (Asrama) | Norazi Fitri Raimin (AKP) | Angelin Liji (EMK)"] },
+      { no: "9", title: "JK Pengurusan Asrama", role: "Pengerusi: Pengetua | Timb: PK HEM | Pengarah: Mohd Norfirdaus Yusop (Ketua Warden) | SU: Nur Maria James | Pen. SU: Noor Faizah Abd Aziz | Bendahari: Marziah Abd Hamid", members: ["Velarie Sabinus (Penyelia Asrama)", "Ristommoyo Tain (Warden)", "Japlee Bakok (Warden)", "Krisstino Komis (Warden)", "Aniwati Binti M. Wasnin (Warden)"] },
+      { no: "10", title: "JK Pengurusan 3K Bilik Darjah", role: "Pengerusi: Pengetua | Timb: PK HEM | SU: Nur Shahirah Jamaludin | Pen. SU: Deavie Binius", members: ["Siti Juriah Sani", "Liberia Inggam (PPKI)", "Ajisah Merin", "Nor Azrina Juhailin", "Ujiah Sabin (T6)", "Semua Guru Kelas"] },
+      { no: "11", title: "JK Unit Skim Pinjaman Buku Teks (SPBT)", role: "Pengerusi: Pengetua | Timb: PK HEM | SU: Luzinah Gumbaris | Pen. SU (Petang): Tuesdilinah Kekijin | Bendahari: Rohana Rusian", members: ["Paradeshing Padamlal Limbu (Penyelaras PKI) | Tuesdilinah Kekijin (BOSS)", "Penyelaras Tingkatan: Krisstino Komis (T1), Almysriah Alim (T2), Dewi Amelia Juaser (T3), Jecklin Ishak (T4), Siti Kamariah Lusin (T5)", "Semua Guru Kelas & Penolong Guru Kelas"] },
+      { no: "12", title: "JK Unit Pengurusan Kantin Sekolah", role: "Pengerusi: Pengetua | Timb: PK HEM | SU: Rosnanie Binti Jaliman | Pen. SU: Doreen Wong | Bendahari: Marziah Hamid", members: ["Justinah Idang", "Ginus Sumail", "Noryanti Kahar", "Wakil Murid & Pengurus Kantin"] },
+      { no: "13", title: "JK Program Pencegahan Dadah (PPDa)", role: "Pengerusi: Pengetua | Timb: PK HEM | SU: Fairuzi Bin Sakimin", members: ["Shirah A. Waideh", "Krisstino Komis", "Joefreddie Jamirin", "Floren John Aban", "Velbira Vincent (GBKSM)"] },
+      { no: "14", title: "JK Pengurusan Perhimpunan Rasmi dan Harian", role: "Pengerusi: Pengetua | Timb: PK HEM | Penyelaras: Velbira Vincent | Pen. Penyelaras: Wennari Mariuh", members: ["Peng. Teknik & Alatan: Haidis Samin, Japlee Bakok", "Peng. Aturcara, Laporan, Juruacara, Komander, Pembaca Doa & Ikrar: Guru Bertugas Mingguan & Pengawas/Murid Bertugas"] },
+      { no: "15", title: "JK Pengurusan Kehadiran Murid dan idMe", role: "Pengerusi: Pengetua | Timb: PK HEM | Naib Pengerusi: PK Petang | SU: Masayuni Saminin | Pen. SU: Norlianah Duali", members: ["Francine John (Pembantu Teknikal)", "Penyelaras T1–T5: Krisstino Komis, Almysriah Alim, Dewi Amelia Juaser, Jecklin Ishak, Siti Kamariah Lusin", "Ujiah Sabin (HEM T6) | Julairin Sharin (PPKI) | Semua Guru Kelas"] },
+      { no: "16", title: "JK 3K (Kebersihan, Kesihatan, Keselamatan)", role: "Pengerusi: Pengetua | Timb: PK HEM | Penyelaras: Siti Atiqah Mohd Jeofrey | Pen. Penyelaras: Siti Juriah Sani", members: ["Kadir Yadim (SU Keselamatan)", "Aldrina Natashia Augustus (SU Kesihatan)", "Nur Maria James (SU Kebersihan)", "Hasini Marimin (T6) | Liberia Inggam (PPKI) | Mohd Ridzwan Sain (Pembantu Makmal)", "Pegawai Perhubungan: Polis, Pusat Kesihatan, PIBG, JKK"] },
+      { no: "17", title: "JK Kebersihan", role: "Pengerusi: Pengetua | Timb: PK HEM | SU: Adrianysia Francis | Pen. SU: Doreen Wong", members: ["Suriyati Binti Barantis @ Jasli", "Hejini Majid", "Mohd Hamzan Jainudin", "Nur Maria James", "Velarie Sabinus", "Penyelia Syarikat Pembersihan"] },
+      { no: "18", title: "JK Unit Kesihatan", role: "Pengerusi: Pengetua | Timb: PK HEM | SU: Aldrina Natashia Augustus | Pen. SU: Siti Atiqah Mohmad Joefrey", members: ["Noor Azrina Juhailin", "Julley Foo", "Hejini Majid", "Semua Guru Bertugas Mingguan & Semua Guru Kelas"] },
+      { no: "19", title: "JK Keselamatan Murid", role: "Pengerusi: Pengetua | Timb: PK HEM | SU: Kadir Yadim | Naib SU: Rohinin Shapi", members: ["Fauzi Moksin (T6) | Amran Chin (Harian) | Mohd Norfirdaus Yusop (Asrama)", "Pradeshsing P. Limbu (PPKI) | Jeffrine Bin R. Justine (Pembantu Makmal)", "YDP PIBG, Penyelia Syarikat Keselamatan, Pegawai Perhubungan Polis"] },
+      { no: "20", title: "JK Pendidikan Pencegahan Denggi", role: "Pengerusi: Pengetua | Timb: PK HEM | SU: Julley Foo | Naib SU: Mh Faizaz Suhaibul", members: ["Jalisa Nasiri (Flat Guru) | Kadir Yadim (SU Keselamatan) | Velarie Sabinus (AKP)", "Mariana John (PPKI) | Adrianysia Francis (Guru Kebersihan) | Jiffrine R. Justin (Makmal) | Shirah A. Waideh (Bengkel)", "Pengusaha Kantin, Wakil Pejabat Kesihatan Daerah, Syarikat Pembersihan, Wakil PBT/Majlis Daerah"] },
+      { no: "21", title: "JK Murid Cicir", role: "Pengerusi: Pengetua | Timb: PK HEM | SU: Wennari Mariuh (GBKSM) | Naib SU: Masayuni Saminin (Guru Data)", members: ["Amran Chin", "Velbira Vincent (GBKSM)", "Julairin Sharin (PPKI)", "Guru Penyelaras Tingkatan, Semua Guru Kelas & PIBG"] },
+      { no: "22", title: "JK Perpaduan Sekolah", role: "Pengerusi: Pengetua | Timb: PK HEM | SU: Noryanti Kahar | Pen. SU: Norizan Adam", members: ["Guru Bimbingan dan Kaunseling", "Kadir Yadim (Guru Penyelaras RIMUP)", "YDP PIBG, Semua Ketua Kampung (PIBG), Wakil Alumni"] },
+      { no: "23", title: "JK Pengangkutan Murid", role: "Pengerusi: Pengetua | Timb 1: PK HEM | Timb 2: PK Petang | SU: Nur Maria James | Pen. SU: Velarie Sabinus", members: ["Mohd Norfirdaus Yusop", "Tham Kok Sing", "Mohd Iffat Aiman Sabilin", "Wakil PIBG"] }
+    ];
+
+    // 5. DATA: BAHAGIAN E - KOKURIKULUM (23 JK)
+    const dataKokurikulum = [
+      { no: "1", title: "JK Induk Pengurusan Kokurikulum", role: "Pengerusi: Pengetua | Timb: PK Kokurikulum | SU: Pn. Riz Akena Alviane Albert | Timb SU: Pn. Leora Jauti", members: ["Naib Pengerusi: PK Pentadbiran, PK HEM, PK Petang", "Penyelaras UB: Pn. Siti Juriah Sani & Pn. Suriyati Binti Barantis @ Jasli", "Penyelaras KP: Pn. Adrianysia Francis & Pn. Almysriah Bte. Alim", "Penyelaras SP: En. Krisstino Komis & En. Japlee Bin Bakok", "Setiausaha Sukan: Pn. Nor Suhadah Sutail", "Data: Cik Masayuni Saminin @ Shabudin | Inventori: En. Joefreddie Liefson Jamirin"] },
+      { no: "2", title: "JK Unit Beruniform (7 Pasukan)", role: "Penyelaras: Pn. Siti Juriah Sani & Pn. Suriyati Binti Barantis @ Jasli", members: ["KRS: Ust. Rohinin Shapi (K), En. Ginus Sumail (PK), Pn. Jaimah Waly, Pn. Rohana Rusian, En. Haidis Samin, Ust. Mohamad Norfirdaus Yusop, Pn. Jerocy @ Siti Fatimah J. Saliun", "KASPA: En. Krisstino Komis (K), Pn. Noor Faizah Aziz (PK), En. Joefreddie Jamirin, Pn. Nur Maria James, Pn. Dewi Amelia Juaser, Cik Wennari Mariuh", "Kor Kadet Polis: En. Kadir Yadim (K), Pn. Almysriah Alim (PK), En. Gary Binjumin, En. Joudick Mickey, Cik Siti Aiwa Jailin, Pn. Leora Jauti, Pn. Jecklin Ishak, Pn. Nor Suhadah Sutail", "PBSM: En. Mohd. Aqmal Md. Salleh (K), Pn. Jc Marrie Yusof (PK), Pn. Delimah Maradan, Pn. Luzinah Gumbaris, Cik Masayuni Saminin, En. Fairuzi Sakimin, Pn. Jalisa Nasiri, Pn. Adrianysia Francis", "Pandu Puteri: Pn. Deavie Binius (K), Pn. Helen Sitan (PK), Pn. Rosnanie Jaliman, Pn. Siti Kamariah Lusin, Pn. Doreen Wong, Pn. Shahirah Jamaludin", "PPIM: Pn. Nor Azrina Juhailin (K), Ustzh. Zaiton Othman (PK), Ustzh. Noryanti Kahar, Pn. Judah Jawin, Pn. Norlianah Duali, Ustzh. Aldrina Augustus, Cik Shirah Waideh, Ustzh. Siti Atiqah Jeofry, Pn. Ajisah Merin", "Pengakap: En. Japlee Bakok (K), Pn. Julley Foo (PK), En. Amran Chin, Pn. Riz Akena Albert, En. Zim @ Al Zubir Rusinin, Pn. Tuesdilinah Kekjin, Pn. Donneliy Jaim, Pn. Velbira Vincent"] },
+      { no: "3", title: "JK Kelab dan Persatuan (13 Kelab)", role: "Penyelaras: Pn. Adrianysia Francis & Pn. Almysriah Bte. Alim", members: ["Agama Islam: Ustzh. Aldrina Augustus (K), Ustzh. Zaiton Othman (PK), Ust. Rohinin Shapi, Ust. Mohamad Norfirdaus, Ustzh. Siti Atiqah", "Agama Kristian: Pn. Luzinah Gumbaris (K), En. Japlee Bakok (PK), Pn. Donneliy Jaim", "Bahasa Inggeris: En. Joudick Mickey (K), Pn. Jerocy Saliun (PK), Pn. Dewi Amelia, Pn. Helen Sitan", "Bahasa Melayu: Pn. Rosnanie Jaliman (K), Pn. Jalisa Nasiri (PK), Pn. Ajisah Merin, Pn. Jaimah Waly", "Geografi: Pn. Tuesdilinah Kekijin (K), En. Amran Chin (PK), Pn. Siti Juriah Sani, Pn. Nor Azrina Juhailin", "Inovasi/Rekacipta/RBT: Cik Shirah Waideh (K), Pn. Delimah Maradan (PK), Pn. Doreen Wong, Cik Siti Aiwa, Pn. Nor Suhadah", "Seni Muzik: Pn. Shahirah Jamaludin (K), Pn. Leora Jauti (PK), En. Fairuzi Sakimin, En. Al Zubir Rusinin", "Kerjaya: Pn. Velbira Vincent (K), Cik Wennari Mariuh (PK), Pn. Judah Jawin, Pn. Jc Marrie Yusof", "Koperasi: Pn. Jecklin Ishak (K), Pn. Riz Akena Albert (PK), Cik Masayuni Saminin, En. Krisstino Komis", "Alam Sekitar: Pn. Rohana Rusian (K), Pn. Julley Foo (PK), Ustzh. Noryanti Kahar, En. Haidis Samin, En. Mohd. Aqmal", "STEM: Pn. Norlianah Duali (K), En. Joefreddie Jamirin (PK), En. Gary Binjumin", "Sejarah: Pn. Siti Kamariah Lusin (K), Pn. Suriyati Barantis (PK), En. Ginus Sumail", "Usahawan Muda / Tunas Niaga: Pn. Noor Faizah Aziz (K), Pn. Deavie Binius (PK), Pn. Nur Maria James"] },
+      { no: "4", title: "JK Sukan & Permainan (10 Kelab)", role: "Penyelaras: En. Krisstino Komis & En. Japlee Bin Bakok", members: ["Badminton: En. Fairuzi Sakimin (K), En. Krisstino Komis (PK), Pn. Suriyati Barantis, Pn. Delimah Maradan, Ustzh. Noryanti Kahar, Cik Shirah Waideh", "Bola Baling: Pn. Dewi Amelia Juaser (K), Pn. Nur Maria James (PK), En. Joudick Mickey, Ustzh. Aldrina Augustus", "Bola Jaring: Pn. Doreen Wong (K), Cik Siti Aiwa Jailin (PK), Pn. Jecklin Ishak, Pn. Almysriah Alim, Pn. Judah Jawin, Pn. Shahirah Jamaludin", "Bola Sepak: En. Ginus Sumail (K), Ust. Mohamad Norfirdaus (PK), En. Al Zubir Rusinin, En. Gary Binjumin", "Bola Tampar: En. Ristommoyo Tain (K), En. Japlee Bakok (PK), Ustzh. Zaiton Othman, Pn. Luzinah Gumbaris, Pn. Tuesdilinah Kekjin, Pn. Julley Foo", "Catur: Pn. Jc Marrie Yusof (K), Pn. Jerocy Saliun (PK), Pn. Adrianysia Francis, Pn. Deavie Binius, Pn. Velbira Vincent, Cik Wennari Mariuh", "Lompat Tali: Pn. Helen Sitan (K), Cik Masayuni Saminin (PK), Pn. Leora Jauti, Pn. Rosnanie Jaliman, Pn. Nor Azrina Juhailin", "Olahraga: En. Joefreddie Jamirin (K), Pn. Siti Juriah Sani (PK), En. Mohd. Aqmal, Pn. Rohana Rusian, Pn. Jalisa Nasiri, Pn. Nor Suhadah Sutail", "Ping Pong: Pn. Jaimah Waly (K), Pn. Norlianah Duali (PK), En. Rohinin Shapi, Pn. Siti Kamariah Lusin, En. Haidis Samin, Ustzh. Siti Atiqah", "Taekwondo: Pn. Noor Faizah Aziz (K), Pn. Donneliy Jaim (PK), En. Amran Chin, Pn. Ajisah Merin"] },
+      { no: "5", title: "JK Majlis Sukan Sekolah", role: "Pengerusi: Pengetua | Timb: PK Kokurikulum | PT Olahraga: En. Joefreddie L. Jamirin | SU: Pn. Nor Suhadah Sutail | Timb SU: En. Fairuzi Sakimin", members: ["Olahraga: Pn. Donneliy Jaim | Sukan Tara: En. Joefreddie Jamirin | Merentas Desa: Pn. Nor Suhadah Sutail", "Bola Sepak: En. Ginus Sumail | Bola Jaring: Pn. Doreen Wong | Bola Baling: Pn. Dewi Amelia Juaser", "Lompat Tali: Pn. Helen Sitan | Bola Tampar: En. Ristommoyo Tain | Badminton: En. Fairuzi Sakimin", "Ping Pong: Pn. Jaimah Waly | Catur: Pn. Jc Marrie Yusof"] },
+      { no: "6", title: "JK Penilaian dan Pemarkahan Kokurikulum", role: "Pengerusi: Pengetua | Timb: PK Kokurikulum | Penyelaras: Cik Masayuni Saminin @ Shabudin | SU: Pn. Rohana Rusian", members: ["En. Japlee Bin Bakok", "Semua Ketua Guru Penasihat UB / KP / SP", "Semua Guru Kelas"] },
+      { no: "7", title: "JK Pengurusan Data & Laporan Kokurikulum", role: "Pengerusi: Pengetua | Timb: PK Kokurikulum | Penyelaras: Cik Masayuni Saminin | SU: Pn. Riz Akena Alviane Albert", members: ["1. Pn. Siti Juriah Sani (Laporan Akhir Tahun)", "2. Pn. Suriyati Binti Barantis @ Jasli (Kehadiran Murid)", "3. Pn. Adrianysia Francis (Rekod Penyertaan Murid)", "4. Pn. Almysriah Bte. Alim (OPR Program)", "5. Pn. Nor Suhadah Sutail (i-KePS)", "6. Cik Masayuni Saminin @ Shabudin (Data Pencapaian Murid, PAJSK)"] },
+      { no: "8", title: "JK Disiplin Kokurikulum", role: "Pengerusi: Pengetua | Timb: PK Kokurikulum | Penyelaras: Pn. Delimah Maradan @ Justin | SU: Pn. Helen Sitan", members: ["Kehadiran Guru: Pn. Siti Juriah Sani & Pn. Suriyati Binti Barantis @ Jasli", "Kehadiran Murid: Pn. Adrianysia Francis & Pn. Almysriah Bte. Alim", "Pakaian: En. Krisstino Komis & En. Japlee Bin Bakok"] },
+      { no: "9", title: "JK Pemantauan Aktiviti Kokurikulum", role: "Pengerusi: Pengetua | Timb: PK Kokurikulum | Penyelaras: Pn. Deavie Binius | SU: Pn. Riz Akena Alviane Albert", members: ["Semua Penyelaras Kokurikulum"] },
+      { no: "10", title: "JK Kewangan Kokurikulum", role: "Pengerusi: Pengetua | Timb: PK Kokurikulum | SU: Ketua Kerani", members: ["Semua Penyelaras Kokurikulum", "Semua Ketua Guru Penasihat"] },
+      { no: "11", title: "JK Program Unit Beruniform", role: "Pengerusi: Pengetua | Timb: PK Kokurikulum | Penyelaras: Pn. Siti Juriah Sani | SU: Pn. Suriyati Binti Barantis @ Jasli", members: ["Pn. Noor Faizah Aziz (Perkhemahan Perdana UB - KASPA)", "Semua Ketua Guru Penasihat Unit Beruniform"] },
+      { no: "12", title: "JK Program Kelab dan Persatuan", role: "Pengerusi: Pengetua | Timb: PK Kokurikulum | Penyelaras: Pn. Adrianysia Francis | SU: Pn. Almysriah Bte. Alim", members: ["Pn. Jalisa Nasiri, Cik Shirah Amirah Waideh, Hjh. Judah Binti Jawin, Pn. Rohana Rusian, Pn. Nor Shahirah Jamaluddin (Karnival Bahasa, Bulan Kebangsaan, Karnival STEM, SaKuRa Expo, Program Semarak Seni)"] },
+      { no: "13", title: "JK Bantuan Pakaian Seragam", role: "Pengerusi: Pengetua | Timb: PK Kokurikulum | Penyelaras: Pn. Siti Juriah Sani | Bendahari: Pn. Venna Sarungin", members: ["Semua Ketua Guru Penasihat UB"] },
+      { no: "14", title: "JK Anugerah Kokurikulum", role: "Pengerusi: Pengetua | Timb: PK Kokurikulum | Pengarah Program: Pn. Norlianah Binti Duali (MAKOM) | SU: Pn. Riz Akena Alviane Albert", members: ["Semua Penyelaras Kokurikulum & Semua Ketua Penasihat"] },
+      { no: "15", title: "JK Pendaftaran Kokurikulum", role: "Pengerusi: Pengetua | Timb: PK Kokurikulum | Penyelaras: Pn. Riz Akena Alviane Albert | SU: Pn. Leora Jauti & En. Fairuzi Sakimin (Rumah Sukan)", members: ["Semua Penyelaras Kokurikulum & Semua Ketua Penasihat"] },
+      { no: "16", title: "JK Kecemerlangan Kokurikulum", role: "Pengerusi: Pengetua | Timb: PK Kokurikulum | Penyelaras: Pn. Dewi Amelia Juliana Juaser (Kursus Kepimpinan) | SU: Pn. Riz Akena Alviane Albert", members: ["Pn. Siti Juriah Sani (UB), Pn. Adrianysia Francis (KP), En. Krisstino Komis (SP)", "Cik Masayuni Saminin (Data), Pn. Nor Suhadah Sutail (SU Sukan), Pn. Leora Jauti (Pen. SU Kokum)", "Semua Ketua Guru Penasihat"] },
+      { no: "17", title: "JK 1Murid 1Sukan (1M1S)", role: "Pengerusi: Pengetua | Timb: PK Kokurikulum | Penyelaras: Pn. Nor Suhadah Sutail | SU: En. Fairuzi Sakimin", members: ["PK Kokurikulum, PK HEM, PK Pentadbiran", "Ketua Bidang Teknik & Vokasional, Ketua Bidang Kemanusiaan", "YDP PIBG & PT Olahraga"] },
+      { no: "18", title: "JK PSKPP SaKuRa", role: "Pengerusi: Pengetua | Timb: PK Kokurikulum | Penyelaras: En. Fairuzi Bin Sakimin | SU: Pn. Riz Akena Alviane Albert", members: ["Bola Sepak: En. Ginus Sumail | Sepak Takraw: En. Ristommoyo Tain | Catur: Pn. Jerocy Saliun", "Bola Tampar: En. Japlee Bakok | Petanque: En. Julairin Sharin | Badminton: En. Krisstino Komis", "Bola Jaring: Pn. Doreen Wong | Seni Muzik: Pn. Shahirah Jamaluddin | Ping Pong: Pn. Jaimah Waly", "Dart: En. Amran Chin Vui Keong | Memanah: En. Kadir Yadim"] },
+      { no: "19", title: "JK Koperasi SMK Kundasang Bhd", role: "Pengerusi: Pengetua | Timb: PK Kokurikulum | SU: Pn. Jecklin Ishak (Publisiti) | Bendahari: Pn. Shahirah Jamaludin", members: ["Pengurus Kedai I: Pn. Riz Akena Alviane Albert | Pengurus Kedai II: Pn. Mary @ Jimary Bte Miki", "Pn. Chong Helly @ Helly Abdul Halik (Belian/Jualan)", "Pn. Siti Salminie Bte Ramlin (Stok/Inventori)", "Pn. Suhadah Sutail, Pn. Siti Aiwa Jailin, En. Mohd. Aqmal Md. Salleh"] },
+      { no: "20", title: "JK Pengurusan Rancangan Integrasi Murid Untuk Perpaduan (RIMUP)", role: "Pengerusi: Pengetua | Timb: PK Kokurikulum | SU: En. Kadir @ Imenisin Bin Yadim | Pen. SU: Pn. Dewi Amelia Juliana Juaser", members: ["YDP PIBG", "Semua Ketua Bidang (Kemanusiaan, Teknik & Vokasional, Bahasa, Sains & Matematik, Pendidikan Islam)", "Semua Penyelaras Unit Kokurikulum"] },
+      { no: "21", title: "JK Rumah Sukan (Kenanga, Melati, Kemboja, Teratai & PPKI)", role: "Pengerusi: Pengetua | Timb: PK Kokurikulum | SU Sukan: Pn. Nor Suhadah Sutail | PT Olahraga: En. Joefreddie L. Jamirin", members: ["Rumah Kenanga: Pn. Donneliy Jaim (Ketua Kontingen), Ust. M. Norfirdaus (Ketua Jurulatih), En. Japlee, Ustzh. Noryanti, Pn. Siti Juriah, Pn. Delimah, En. Zim, Pn. Almysriah, Pn. Tuesdilinah, Pn. Julley, Pn. Nur Maria, En. Ristommoyo", "Rumah Melati: Pn. Jalisa Nasiri (Ketua Kontingen), Ustzh. Aldrina Augustus (Ketua Jurulatih), En. Ginus, Pn. Suryati, Pn. Luzinah, Pn. Jaimah, Pn. Jecklin, Pn. Norlianah, En. Haidis, Pn. Riz Akena, Pn. Ajisah, Pn. Deavie", "Rumah Kemboja: En. Amran Chin (Ketua Kontingen), En. Krisstino Komis (Ketua Jurulatih), En. Joudick, Pn. Helen, Pn. Siti Kamariah, Pn. Adrianysia, Pn. Siti Fatimah, Pn. Rohana, Ust. Rohinin, Ustzh. Zaiton, Cik Shirah, Pn. Nor Suhadah, Pn. Nor Azrina, Ustzh. Siti Atiqah", "Rumah Teratai: Hjh. Judah Jawin (Ketua Kontingen), En. Gary Binjumin (Ketua Jurulatih), Pn. Noor Faizah, Pn. Doreen, Cik Masayuni, Pn. Jc Marrie, Pn. Rosnanie, Pn. Leora, Pn. Dewi Amelia, Pn. Velbira, Pn. Shahirah, Cik Wennari, Mohd. Aqmal, Pn. Siti Aiwa", "Kontingen PPKI: En. Julairin Sharin (Ketua Kontingen), En. Pradeshsing (Ketua Jurulatih), Pn. Angeline, Pn. Liberia, Pn. Mariana, Pn. Yatisah"] },
+      { no: "22", title: "JK Latihan dan Kepimpinan", role: "Pengerusi: Pengetua | Timb: PK Kokurikulum | Pengarah: Pn. Dewi Amelia Juliana Juaser (Kem Kepimpinan) | SU: Pn. Riz Akena Albert | Timb SU: Pn. Leora Jauti", members: ["Pn. Siti Juriah Sani & Pn. Suriyati Barantis (Penyelaras UB)", "Pn. Adrianysia Francis & Pn. Almysriah Alim (Penyelaras KP)", "En. Krisstino Komis & En. Japlee Bakok (Penyelaras SP)", "Pn. Nor Suhadah Sutail (SU Sukan), En. Joefreddie Jamirin (Aset & Inventori), Cik Masayuni Saminin (Data)"] },
+      { no: "23", title: "JK Kejurulatihan dan Pembangunan Bakat Sukan", role: "Pengerusi: Pengetua | Timb: PK Kokurikulum | Ketua Jurulatih: Pn. Donneliy Jaim | Pen. Ketua Jurulatih: En. Joefreddie Jamirin", members: ["1. En. Fairuzi Sakimin", "2. En. Krisstino Komis", "3. Pn. Nor Suhadah Sutail", "4. En. Sajdi Jupin", "5. Pn. Siti Juriah Sani", "6. En. Ristommoyo Tain", "7. En. Japlee Bakok"] }
+    ];
+
+    // 6. DATA: BAHAGIAN G - PPKI
+    const dataPPKI = [
+      { no: "1", title: "JK Pengurusan dan Kurikulum PPKI", role: "Pengerusi: Pengetua | Timb: PK Pentadbiran | Naib: Penyelaras PPKI | SU: Pn. Mariana John | Bendahari: En. Pradeshsing Padamlal Limbu", members: ["Pn. Angeline Liji (SU HEM PPKI & RPI)", "Pn. Yatisah Dusain (PBD & Guru Ganti)", "Pn. Liberia Binti Inggam (Penyelaras Program Pendidikan Inklusif PPI & SU Kokum)", "Pn. Megawana Dewi Ahmad & Pn. Risnah (Data Fail Pengurusan / PPM)", "En. Pradeshsing & Pn. Elvy Jumat (Stok, Inventori & Aset / PPM)"] },
+      { no: "2A", title: "Penyelaras Mata Pelajaran KSSMPK (Kefungsian Sederhana)", role: "Kurikulum Kefungsian Sederhana PPKI", members: ["Komunikasi (BM, BI, Matematik, Pend. Sains Sosial & Alam Sekitar T2-5, Sejarah T1): Pn. Angeline Liji, En. Pradeshsing, Pn. Mariana John, En. Julairin Sharin", "Pengurusan Kehidupan (T1): Pn. Mariana John | Pend. Seni Visual: Pn. Angeline Liji | PJK: En. Pradeshsing", "Pendidikan Sahsiah (Pend. Islam & Moral): Ustazah Siti Atiqah & Pn. Liberia Binti Inggam", "Kemahiran Vokasional (Pembuatan Roti & Asas Penyediaan/Pembuatan Makanan): Pn. Liberia Binti Inggam & Pn. Yatisah Dusain"] },
+      { no: "2B", title: "Penyelaras Mata Pelajaran KSSMPK (Kefungsian Rendah)", role: "Kurikulum Kefungsian Rendah PPKI", members: ["Komunikasi (BM, BI, Matematik): En. Pradeshsing Bin Padamlal Limbu", "Pendidikan Seni dan Kesejahteraan (PJK, PSV, Muzik): Pn. Angeline Liji", "Pendidikan Islam & Moral: Ustazah Aldrina & Pn. Mariana John", "Pengurusan Kehidupan: Pn. Yatisah Dusain", "Kemahiran Vokasional (Asas Tanaman / Perkebunan): En. Pradeshsing Bin Padamlal Limbu"] },
+      { no: "3", title: "JK Hal Ehwal Murid PPKI", role: "Pengerusi: Pengetua | Timb: PK HEM | Naib: Penyelaras PKI | SU: Pn. Angeline Liji", members: ["Pn. Mariana John (JK Kesihatan / Kebajikan / Guru Kelas KHAM Matahari / EKSA)", "Pn. Yatisah Dusain (SKM / Pusat Sumber / Guru Kelas KHAM Melur / Lawatan)", "Pn. Liberia Binti Inggam (JK Transisi Kerjaya / SKM / Lawatan / 3K / Guru Kelas KHAM Mawar)", "En. Pradeshsing Bin Padamlal Limbu (JK SPBT / Cakna / Lawatan / Aset)", "PPM & EKSA: Pn. Megawana Dewi Ahmad, Pn. Risnah Anak Linggang, Pn. Elvy Jumat"] },
+      { no: "4", title: "JK Pengurusan Kokurikulum PPKI", role: "Pengerusi: Pengetua | Timb: PK Kokurikulum | Naib: Penyelaras PPKI | SU: Pn. Liberia Binti Inggam | Bendahari: En. Pradeshsing", members: ["En. Julairin Sharin & En. Pradeshsing (Unit Beruniform Pengakap, Olahraga & 1M1S)", "Pn. Angeline Liji & Pn. Yatisah Dusain (Sukan & Permainan Petanque)", "Pn. Mariana John & Pn. Liberia Inggam (Unit Kebudayaan & Kesenian)", "PPM: Pn. Megawana Dewi Ahmad, Pn. Risnah Anak Linggang, Pn. Elvy Jumat"] }
+    ];
+
+    const takwimPPKI = [
+      { bulan: "Januari", aktiviti: "Orientasi Murid PPKI Baru dan Lama", tindakan: "Pn. Angeline Liji, En. Julairin Bin Sharin" },
+      { bulan: "Januari", aktiviti: "Mesyuarat Bil 1/2027", tindakan: "En. Julairin Sharin" },
+      { bulan: "Januari / Feb", aktiviti: "Jom Training / Kejohanan Sukan Sekolah", tindakan: "En. Pradeshsing, En. Julairin Sharin" },
+      { bulan: "Januari", aktiviti: "PLC Rancangan Pengajaran Individu (RPI) dan Pentaksiran Alternatif Sekolah Menengah (PASM)", tindakan: "En. Julairin Sharin, Pn. Mariana John, Pn. Angeline Liji" },
+      { bulan: "Februari", aktiviti: "Pelancaran PASM dan RPI", tindakan: "Pn. Mariana John, Pn. Angeline Liji" },
+      { bulan: "Feb / Mac", aktiviti: "Ihya Ramadhan", tindakan: "Pn. Yatisah Dusain, Pn. Liberia Inggam" },
+      { bulan: "Mac – Dis", aktiviti: "Program Hijau", tindakan: "En. Pradeshsing, Pn. Megawana Dewi" },
+      { bulan: "Mac / April", aktiviti: "Program 3K", tindakan: "Pn. Liberia Inggam, Pn. Mariana John" },
+      { bulan: "Mac / April", aktiviti: "Hari Keluarga (Raya PPKI)", tindakan: "Pn. Angeline Liji, En. Julairin Sharin, Pn. Yatisah Dusain" },
+      { bulan: "April – Dis", aktiviti: "Pertandingan NILAM PPKI Ulasan Buku", tindakan: "Pn. Yatisah Dusain, Pn. Angeline Liji" },
+      { bulan: "Mac", aktiviti: "RPI Sidang 1 dan PASM (Mesyuarat PIBG PPKI)", tindakan: "En. Julairin Sharin, Pn. Angeline Liji, Pn. Mariana John" },
+      { bulan: "Mei", aktiviti: "Gotong Royong Perdana 1", tindakan: "Pn. Angeline Liji, En. Julairin Sharin" },
+      { bulan: "Mei", aktiviti: "CAKNA 1", tindakan: "En. Pradeshsing, Pn. Yatisah Dusain" },
+      { bulan: "Mei", aktiviti: "Mesyuarat Bil 2/2027", tindakan: "En. Julairin Sharin" },
+      { bulan: "Jun", aktiviti: "Jamuan Hari Jadi (Fasa 1: Lahir Januari – Jun)", tindakan: "Pn. Yatisah Dusain" },
+      { bulan: "Jun / Julai", aktiviti: "Minggu Pendidikan Khas", tindakan: "Pn. Liberia Inggam, Pn. Yatisah Dusain" },
+      { bulan: "Julai", aktiviti: "Program Asas Tanaman", tindakan: "En. Pradeshsing" },
+      { bulan: "Julai", aktiviti: "Mesyuarat Bil 3/2027", tindakan: "En. Julairin Sharin" },
+      { bulan: "Ogos", aktiviti: "Pertandingan Permainan Dalaman Peringkat Sekolah", tindakan: "Pn. Angeline Liji" },
+      { bulan: "Ogos – Sept", aktiviti: "Sambutan Hari Kemerdekaan", tindakan: "Pn. Mariana John, Pn. Liberia Inggam" },
+      { bulan: "September", aktiviti: "Apresiasi Seni (Decoupage, Anyaman, Manik Tradisional)", tindakan: "Pn. Mariana John, Pn. Liberia Inggam" },
+      { bulan: "Sept – Nov", aktiviti: "Transisi Kerjaya (Kefungsian Sederhana) & Tanaman (Kefungsian Rendah)", tindakan: "Pn. Liberia Inggam, En. Pradeshsing" },
+      { bulan: "September", aktiviti: "Pentaksiran Tahunan", tindakan: "Pn. Mariana John" },
+      { bulan: "Oktober", aktiviti: "Mesyuarat Bil 4/2027", tindakan: "En. Julairin Sharin" },
+      { bulan: "Oktober", aktiviti: "Gotong Royong Perdana PPKI 2 / Aktiviti Kebun", tindakan: "Pn. Mariana John, En. Julairin Sharin" },
+      { bulan: "Oktober", aktiviti: "Lawatan Sambil Belajar", tindakan: "En. Pradeshsing, Pn. Liberia Inggam, Pn. Yatisah Dusain" },
+      { bulan: "November", aktiviti: "Minggu Akademik Berfungsi", tindakan: "Pn. Liberia Inggam" },
+      { bulan: "November", aktiviti: "Majlis Kecemerlangan dan Tamat Sekolah", tindakan: "Pn. Angeline Liji, En. Julairin Sharin" },
+      { bulan: "November", aktiviti: "Perkhemahan Peringkat Sekolah", tindakan: "Pn. Angeline Liji, En. Julairin Sharin" },
+      { bulan: "November", aktiviti: "Sambutan Hari Jadi Fasa 2 (Julai – Disember) & Jamuan Akhir Tahun", tindakan: "Pn. Yatisah Dusain, En. Julairin Sharin" }
+    ];
+
+    // 7. DATA: TAGGING SENARAI STAF 2027 (97 STAF)
+    const dataStaf = [
+      { kategori: "Guru Sesi Pagi (36 Orang)", badge: "bg-brand-900 text-white", senarai: ["1. Jollity Bollah (Pengetua)", "2. Norbert Miadin (PKP)", "3. Suhadi Saidi (PKH)", "4. Hasiah Kumil (PKK)", "5. Amran Chin (KBK)", "6. Donneliy Jaim (KBTV)", "7. Jalisa Nasiri (KBB)", "8. Judah Jawin (KBSM)", "9. Zaiton Othman (KBA)", "10. Adrianysia Francis", "11. Deavie Binius", "12. Delimah Maradan", "13. Dewi Amelia Juaser", "14. Doreen Wong", "15. Fairuzi Sakimin", "16. Gary Binjumin", "17. Haidis Samin", "18. Helen Sitan", "19. Jaimah Waly", "20. Jcmarrie Yusof", "21. Jecklin Ishak", "22. Joefreddie L. Jamirin", "23. Julley Foo", "24. Leora Jauti", "25. Luzinah Gumbaris", "26. Masayuni Saminin", "27. Mohd. Norfirdaus Yusop", "28. Nor Azrina Juhailin", "29. Noryanti Kahar", "30. Riz Akena Albert", "31. Rohana Rusian", "32. Rosnanie Jaliman", "33. Siti Juriah Sani", "34. Siti Kamariah Lusin", "35. Suriyati Barantis", "36. Zim @ Alzubir Rusinin"] },
+      { kategori: "Guru Sesi Petang (20 Orang)", badge: "bg-gold-600 text-white", senarai: ["1. Sajdi Jupin (PKPtg)", "2. Ajisah Merin", "3. Aldrina N. Augustus", "4. Almysriah Alim", "5. Ginus Sumail", "6. Japlee Bakok", "7. Joudick Mickey", "8. Krisstino Komis", "9. Mohd Aqmal Mohd Salleh", "10. Noor Faizah Aziz", "11. Nor Suhadah Sutail", "12. Norlianah Duali", "13. Nur Maria James", "14. Nur Shahirah Jamaludin", "15. Rohinin Shapi", "16. Shirah Amirah Waideh", "17. Siti Aiwa Jailin", "18. Siti Atiqah Mohmad Joefrey", "19. Siti Fatimah J. Saliun", "20. Tuesdilinah Kekijin"] },
+      { kategori: "Guru Tingkatan 6 (19 Orang)", badge: "bg-teal-700 text-white", senarai: ["1. Aniwati M. Wasnin (PKT6)", "2. Chong Helly", "3. Fauzi Moksin", "4. Floren Aban", "5. Fretha Foo", "6. Hasini Marimin", "7. Hejini Majid", "8. Justinah Idang (6.6.27)", "9. Kadir Yadim", "10. Lee Ling", "11. Margaret Mugin", "12. Mary Miki", "13. Mh Faizaz Suhaibul", "14. Norizan Adam", "15. Nur Diyana Tjuman", "16. Ristommoyo Tain", "17. Siti Juhaidah Sani", "18. Siti Salminie R.", "19. Ujiah Sabin"] },
+      { kategori: "Guru PPKI (6 Orang)", badge: "bg-red-700 text-white", senarai: ["1. Julairin Sharin (Penyelaras)", "2. Angeline Liji", "3. Liberia Inggam", "4. Mariana John", "5. Pradeshing P.L.", "6. Yatisah Dusain"] },
+      { kategori: "Guru Bimbingan & Kaunseling / UBK (2 Orang)", badge: "bg-indigo-700 text-white", senarai: ["1. Velbira Vincent (Sesi Pagi)", "2. Wennari Mariuh (Sesi Petang)"] },
+      { kategori: "Anggota Kumpulan Pelaksana / AKP (16 Jawatan / 13 Staf)", badge: "bg-slate-700 text-white", senarai: ["1. Venna Sarungin (Pentadbiran) 12/1/27", "2. Norazi Fitri Raimin (Kewangan)", "3. Velarie Sabinus (Asrama)", "4. Marziah Hamid (Asrama)", "5. Emineh Bontohi (Pejabat) 17/1/27", "6. Holorid Mujih (Pejabat)", "7. Jiffrine Justin (Makmal) 30/10/27", "8. Mohd Hamzan Jainudin (Makmal)", "9. Mohd Rizan Sain (Makmal)", "10. Lydiana Zainal (Makmal)", "11. Elvy Jumat (PPKI)", "12. Megawana Dewi Ahmad (PPKI)", "13. Risnah Anak Linggang (PPKI)", "14. Francine John (Pejabat)", "15. Mohd Iffat Aiman (Kenderaan)", "16. Tham Kok Sing (Kenderaan)"] }
+    ];
+
+    // 8. DATA: JADUAL GURU BERTUGAS MINGGUAN 2027 (MINGGU 1 - 48 + CUTI)
+    const dataBertugas = [
+      { m: "1", t: "04-08/01", pagi: "JOEFREDDIE L. JAMIRIN (K), ADRIANYSIA FRANCIS, RIZ AKENA A. ALBERT, SITI KAMARIAH LUSIN", petang: "GINUS SUMAIL (K), ALDRINA N. AUGUSTUS, NORLIANAH DUALI", t6: "CHONG HELLY, JUSTINAH IDANG", ppki: "JULAIRIN BIN SHARIN, YATISAH DUSAIN, PRADESHING P. LIMBU" },
+      { m: "2", t: "11-15/01", pagi: "JAIMAH WALY (K), NORYANTI KAHAR, SITI JURIAH SANI, VELBIRA VINCENT", petang: "JOUDICK MICKEY (K), ALMYSRIAH ALIM, NOOR FAIZAH AZIZ", t6: "KADIR YADIM, HASINI MARIMIN", ppki: "ANGELINE LIJI, MEGAWANA DEWI AHMAD" },
+      { m: "3", t: "18-22/01", pagi: "MOHD NORFIRDAUS YUSOP (K), HELEN SITAN, LEORA JAUTI, ROHANA RUSIAN", petang: "KRISSTINO KOMIS (K), NUR SHAHIRAH JAMALUDIN, SITI ATIQAH MOHMAD JOEFREY", t6: "SITI JUHAIDAH SANI, FLOREN ABAN", ppki: "LIBERIA INGGAM, ELVY JUMAT" },
+      { m: "4", t: "25-29/01", pagi: "FAIRUZI SAKIMIN (K), DOREEN WONG, JCMARRIE YUSOF, JULLEY FOO", petang: "MOHD AQMAL MD SALLEH (K), AJISAH MERIN, SHIRAH A. WAIDEH, SITI AIWA JAILIN", t6: "SITI SALMINIE RAMLIN, MARGARET MUGIN", ppki: "MARIANA JOHN, YATISAH DUSAIN" },
+      { m: "5", t: "01-05/02", pagi: "ALZUBIR RUSININ (K), DEWI AMELIA J. JUASER, DELIMAH MARADAN, NOR AZRINA JUHAILIN", petang: "JAPLEE BAKOK (K), TUESDILINAH KEKIJIN, NOR SUHADAH SUTAIL", t6: "UJIAH SABIN, FAUZI MOKSIN", ppki: "ANGELINE LIJI, ELVY JUMAT" },
+      { m: "6", t: "08-12/02", cuti: "CUTI TAHUN BARU CINA" },
+      { m: "7", t: "15-19/02", pagi: "GARY BINJUMIN (K), JECKLIN ISHAK, MASAYUNI SAMININ, ROSNANIE JALIMAN", petang: "ROHININ SHAPI (K), SITI FATIMAH J. SALIUN, NUR MARIA JAMES, WENNARI MARIUH", t6: "MH FAIZAZ SUHAIBUL, NUR DIYANA TJUMAN", ppki: "LIBERIA INGGAM, MEGAWANA DEWI AHMAD" },
+      { m: "8", t: "22-26/02", pagi: "HAIDIS SAMIN (K), DEAVIE BINIUS, LUZINAH GUMBARIS, SURIYATI BARANTIS", petang: "GINUS SUMAIL, ALDRINA N. AUGUSTUS (K), NORLIANAH DUALI", t6: "RISTOMMOYO TAIN, HEJINI MAJID", ppki: "PRADESHING P. LIMBU, MARIANA JOHN" },
+      { m: "9", t: "01-05/03", pagi: "JOEFREDDIE L. JAMIRIN, ADRIANYSIA FRANCIS (K), RIZ AKENA A. ALBERT, SITI KAMARIAH LUSIN", petang: "JOUDICK MICKEY, ALMYSRIAH ALIM (K), NOOR FAIZAH AZIZ", t6: "LEE LING, FRETHA FOO", ppki: "YATISAH DUSAIN, MEGAWANA DEWI AHMAD" },
+      { m: "10", t: "08-12/03", cuti: "CUTI PERSEKOLAHAN PENGGAL 1 & CUTI HARI RAYA AIDILFITRI" },
+      { m: "11", t: "15-19/03", pagi: "JAIMAH WALY, NORYANTI KAHAR (K), SITI JURIAH SANI, VELBIRA VINCENT", petang: "KRISSTINO KOMIS, NUR SHAHIRAH JAMALUDIN (K), SITI ATIQAH MOHMAD JOEFREY", t6: "MARY MIKI, NORIZAN ADAM", ppki: "LIBERIA INGGAM, MARIANA JOHN" },
+      { m: "12", t: "22-26/03", pagi: "MOHD NORFIRDAUS YUSOP, HELEN SITAN (K), LEORA JAUTI, ROHANA RUSIAN", petang: "MOHD AQMAL MD SALLEH, AJISAH MERIN (K), SHIRAH A. WAIDEH, SITI AIWA JAILIN", t6: "CHONG HELLY, JUSTINAH IDANG", ppki: "ANGELINE LIJI, ELVY JUMAT" },
+      { m: "13", t: "29/03-02/04", pagi: "FAIRUZI SAKIMIN, DOREEN WONG (K), JCMARRIE YUSOF, JULLEY FOO", petang: "JAPLEE BAKOK, TUESDILINAH KEKIJIN (K), NOR SUHADAH SUTAIL", t6: "KADIR YADIM, HASINI MARIMIN", ppki: "PRADESHING, LIBERIA INGGAM" },
+      { m: "14", t: "05-09/04", pagi: "ALZUBIR RUSININ, DEWI AMELIA J. JUASER (K), DELIMAH MARADAN, NOR AZRINA JUHAILIN", petang: "ROHININ SHAPI, SITI FATIMAH J. SALIUN (K), NUR MARIA JAMES, WENNARI MARIUH", t6: "SITI JUHAIDAH SANI, FLOREN ABAN", ppki: "YATISAH DUSAIN, MARIANA JOHN" },
+      { m: "15", t: "12-16/04", pagi: "GARY BINJUMIN, JECKLIN ISHAK (K), MASAYUNI SAMININ, ROSNANIE JALIMAN", petang: "GINUS SUMAIL, ALDRINA N. AUGUSTUS, NORLIANAH DUALI (K)", t6: "SITI SALMINIE RAMLIN, MARGARET MUGIN", ppki: "ANGELINE LIJI, MEGAWANA DEWI AHMAD" },
+      { m: "16", t: "19-23/04", pagi: "HAIDIS SAMIN, DEAVIE BINIUS (K), LUZINAH GUMBARIS, SURIYATI BARANTIS", petang: "JOUDICK MICKEY, ALMYSRIAH ALIM, NOOR FAIZAH AZIZ (K)", t6: "UJIAH SABIN, FAUZI MOKSIN", ppki: "JULAIRIN SHARIN, LIBERIA INGGAM, ELVY JUMAT" },
+      { m: "17", t: "26-30/04", pagi: "JOEFREDDIE L. JAMIRIN, ADRIANYSIA FRANCIS, RIZ AKENA A. ALBERT (K), SITI KAMARIAH LUSIN", petang: "KRISSTINO KOMIS, NUR SHAHIRAH JAMALUDIN, SITI ATIQAH MOHMAD JOEFREY (K)", t6: "MH FAIZAZ SUHAIBUL, NUR DIYANA TJUMAN", ppki: "MARIANA JOHN, YATISAH DUSAIN" },
+      { m: "18", t: "03-07/05", pagi: "JAIMAH WALY, NORYANTI KAHAR, SITI JURIAH SANI (K), VELBIRA VINCENT", petang: "MOHD AQMAL MD SALLEH, AJISAH MERIN, SHIRAH A. WAIDEH (K), SITI AIWA JAILIN", t6: "RISTOMMOYO TAIN, HEJINI MAJID", ppki: "ANGELINE LIJI, PRADESHING P. LIMBU" },
+      { m: "19", t: "10-14/05", pagi: "MOHD NORFIRDAUS YUSOP, HELEN SITAN, LEORA JAUTI (K), ROHANA RUSIAN", petang: "JAPLEE BAKOK, TUESDILINAH KEKIJIN, NOR SUHADAH SUTAIL (K)", t6: "LEE LING, FRETHA FOO", ppki: "LIBERIA INGGAM, MEGAWANA DEWI AHMAD" },
+      { m: "20", t: "17-21/05", cuti: "CUTI HARI RAYA AIDILADHA & CUTI HARI WESAK" },
+      { m: "21", t: "24-28/05", cuti: "CUTI PERSEKOLAHAN PERTENGAHAN TAHUN" },
+      { m: "22", t: "31/05-04/06", cuti: "CUTI PERSEKOLAHAN PERTENGAHAN TAHUN" },
+      { m: "23", t: "07-11/06", pagi: "FAIRUZI SAKIMIN, DOREEN WONG, JCMARRIE YUSOF (K), JULLEY FOO", petang: "ROHININ SHAPI, SITI FATIMAH J. SALIUN, NUR MARIA JAMES (K), WENNARI MARIUH", t6: "MARY MIKI, NORIZAN ADAM", ppki: "YATISAH DUSAIN, ELVY JUMAT" },
+      { m: "24", t: "14-18/06", pagi: "ALZUBIR RUSININ, DEWI AMELIA J. JUASER, DELIMAH MARADAN (K), NOR AZRINA JUHAILIN", petang: "GINUS SUMAIL (K), ALDRINA N. AUGUSTUS, NORLIANAH DUALI", t6: "CHONG HELLY, JUSTINAH IDANG", ppki: "ANGELINE LIJI, MARIANA JOHN" },
+      { m: "25", t: "21-25/06", pagi: "GARY BINJUMIN, JECKLIN ISHAK, MASAYUNI SAMININ (K), ROSNANIE JALIMAN", petang: "JOUDICK MICKEY (K), ALMYSRIAH ALIM, NOOR FAIZAH AZIZ", t6: "KADIR YADIM, HASINI MARIMIN", ppki: "PRADESHING P. LIMBU, MEGAWANA DEWI AHMAD" },
+      { m: "26", t: "28/06-02/07", pagi: "HAIDIS SAMIN, DEAVIE BINIUS, LUZINAH GUMBARIS (K), SURIYATI BARANTIS", petang: "KRISSTINO KOMIS (K), NUR SHAHIRAH JAMALUDIN, SITI ATIQAH MOHMAD JOEFREY", t6: "SITI JUHAIDAH SANI, FLOREN ABAN", ppki: "YATISAH DUSAIN, ELVY JUMAT" },
+      { m: "27", t: "05-09/07", pagi: "JOEFREDDIE L. JAMIRIN, ADRIANYSIA FRANCIS, RIZ AKENA A. ALBERT, SITI KAMARIAH LUSIN (K)", petang: "MOHD AQMAL MD SALLEH, AJISAH MERIN, SHIRAH A. WAIDEH, SITI AIWA JAILIN (K)", t6: "SITI SALMINIE RAMLIN, MARGARET MUGIN", ppki: "LIBERIA INGGAM, ANGELINE LIJI" },
+      { m: "28", t: "12-16/07", pagi: "JAIMAH WALY, NORYANTI KAHAR, SITI JURIAH SANI, VELBIRA VINCENT (K)", petang: "JAPLEE BAKOK (K), TUESDILINAH KEKIJIN, NOR SUHADAH SUTAIL", t6: "UJIAH SABIN, FAUZI MOKSIN", ppki: "MARIANA JOHN, MEGAWANA DEWI AHMAD" },
+      { m: "29", t: "19-23/07", pagi: "MOHD NORFIRDAUS YUSOP, HELEN SITAN, LEORA JAUTI, ROHANA RUSIAN (K)", petang: "ROHININ SHAPI, SITI FATIMAH J. SALIUN, NUR MARIA JAMES, WENNARI MARIUH (K)", t6: "MH FAIZAZ SUHAIBUL, NUR DIYANA TJUMAN", ppki: "PRADESHING P. LIMBU, JULAIRIN SHARIN" },
+      { m: "30", t: "26-30/07", pagi: "FAIRUZI SAKIMIN, DOREEN WONG, JCMARRIE YUSOF, JULLEY FOO (K)", petang: "GINUS SUMAIL, ALDRINA N. AUGUSTUS (K), NORLIANAH DUALI", t6: "RISTOMMOYO TAIN, HEJINI MAJID", ppki: "YATISAH DUSAIN, ELVY JUMAT" },
+      { m: "31", t: "02-06/08", pagi: "ALZUBIR RUSININ, DEWI AMELIA J. JUASER, DELIMAH MARADAN, NOR AZRINA JUHAILIN (K)", petang: "JOUDICK MICKEY, ALMYSRIAH ALIM (K), NOOR FAIZAH AZIZ", t6: "LEE LING, FRETHA FOO", ppki: "ANGELINE LIJI, MEGAWANA DEWI AHMAD" },
+      { m: "32", t: "09-13/08", pagi: "GARY BINJUMIN, JECKLIN ISHAK, MASAYUNI SAMININ, ROSNANIE JALIMAN (K)", petang: "KRISSTINO KOMIS, NUR SHAHIRAH JAMALUDIN (K), SITI ATIQAH MOHMAD JOEFREY", t6: "MARY MIKI, NORIZAN ADAM", ppki: "PRADESHING P. LIMBU, ELVY JUMAT" },
+      { m: "33", t: "16-20/08", pagi: "HAIDIS SAMIN, DEAVIE BINIUS, LUZINAH GUMBARIS, SURIYATI BARANTIS (K)", petang: "MOHD AQMAL MD SALLEH (K), AJISAH MERIN, SHIRAH A. WAIDEH, SITI AIWA JAILIN", t6: "CHONG HELLY, JUSTINAH IDANG", ppki: "YATISAH DUSAIN, LIBERIA INGGAM" },
+      { m: "34", t: "23-27/08", pagi: "— (Rujuk Penyelaras Sesi Pagi)", petang: "JAPLEE BAKOK, TUESDILINAH KEKIJIN (K), NOR SUHADAH SUTAIL", t6: "KADIR YADIM, HASINI MARIMIN", ppki: "MARIANA JOHN, MEGAWANA DEWI AHMAD" },
+      { m: "35", t: "30/08-03/09", cuti: "CUTI PERSEKOLAHAN PENGGAL 2" },
+      { m: "36", t: "06-10/09", pagi: "JOEFREDDIE L. JAMIRIN (K), ADRIANYSIA FRANCIS, RIZ AKENA A. ALBERT, SITI KAMARIAH LUSIN", petang: "ROHININ SHAPI (K), SITI FATIMAH J. SALIUN, NUR MARIA JAMES, WENNARI MARIUH", t6: "SITI JUHAIDAH SANI, FLOREN ABAN", ppki: "ANGELINE LIJI, MEGAWANA DEWI AHMAD" },
+      { m: "37", t: "13-17/09", pagi: "JAIMAH WALY (K), NORYANTI KAHAR, SITI JURIAH SANI, VELBIRA VINCENT", petang: "GINUS SUMAIL, ALDRINA N. AUGUSTUS, NORLIANAH DUALI (K)", t6: "SITI SALMINIE RAMLIN, MARGARET MUGIN", ppki: "PRADESHING P. LIMBU, ELVY JUMAT" },
+      { m: "38", t: "20-24/09", pagi: "MOHD NORFIRDAUS YUSOP (K), HELEN SITAN, LEORA JAUTI, ROHANA RUSIAN", petang: "JOUDICK MICKEY, ALMYSRIAH ALIM, NOOR FAIZAH AZIZ (K)", t6: "UJIAH SABIN, FAUZI MOKSIN", ppki: "YATISAH DUSAIN, LIBERIA INGGAM" },
+      { m: "39", t: "28/09-01/10", pagi: "FAIRUZI SAKIMIN (K), DOREEN WONG, JCMARRIE YUSOF, JULLEY FOO", petang: "KRISSTINO KOMIS, NUR SHAHIRAH JAMALUDIN, SITI ATIQAH MOHMAD JOEFREY (K)", t6: "MH FAIZAZ SUHAIBUL, NUR DIYANA TJUMAN", ppki: "MARIANA JOHN, MEGAWANA DEWI AHMAD" },
+      { m: "40", t: "04-08/10", pagi: "ALZUBIR RUSININ (K), DEWI AMELIA J. JUASER, DELIMAH MARADAN, NOR AZRINA JUHAILIN", petang: "MOHD AQMAL MD SALLEH, AJISAH MERIN (K), SHIRAH A. WAIDEH, SITI AIWA JAILIN", t6: "RISTOMMOYO TAIN, HEJINI MAJID", ppki: "LIBERIA INGGAM, ELVY JUMAT" },
+      { m: "41", t: "11-15/10", pagi: "GARY BINJUMIN (K), JECKLIN ISHAK, MASAYUNI SAMININ, ROSNANIE JALIMAN", petang: "JAPLEE BAKOK, TUESDILINAH KEKIJIN, NOR SUHADAH SUTAIL (K)", t6: "LEE LING, FRETHA FOO", ppki: "MARIANA JOHN, YATISAH DUSAIN" },
+      { m: "42", t: "18-22/10", pagi: "HAIDIS SAMIN (K), DEAVIE BINIUS, LUZINAH GUMBARIS, SURIYATI BARANTIS", petang: "ROHININ SHAPI, SITI FATIMAH J. SALIUN (K), NUR MARIA JAMES, WENNARI MARIUH", t6: "MARY MIKI, NORIZAN ADAM", ppki: "ANGELINE LIJI, ELVY JUMAT" },
+      { m: "43", t: "25-29/10", pagi: "JOEFREDDIE L. JAMIRIN, ADRIANYSIA FRANCIS (K), RIZ AKENA A. ALBERT, SITI KAMARIAH LUSIN", petang: "GINUS SUMAIL (K), ALDRINA N. AUGUSTUS, NORLIANAH DUALI", t6: "CHONG HELLY, JUSTINAH IDANG", ppki: "PRADESHING P. LIMBU, ELVY JUMAT" },
+      { m: "44", t: "01-05/11", pagi: "JAIMAH WALY, NORYANTI KAHAR (K), SITI JURIAH SANI, VELBIRA VINCENT", petang: "JOUDICK MICKEY (K), ALMYSRIAH ALIM, NOOR FAIZAH AZIZ", t6: "KADIR YADIM, HASINI MARIMIN", ppki: "YATISAH DUSAIN, LIBERIA INGGAM" },
+      { m: "45", t: "08-12/11", pagi: "MOHD NORFIRDAUS YUSOP, HELEN SITAN (K), LEORA JAUTI, ROHANA RUSIAN", petang: "KRISSTINO KOMIS (K), NUR SHAHIRAH JAMALUDIN, SITI ATIQAH MOHMAD JOEFREY", t6: "SITI JUHAIDAH SANI, FLOREN ABAN", ppki: "MARIANA JOHN, MEGAWANA DEWI AHMAD" },
+      { m: "46", t: "15-19/11", pagi: "FAIRUZI SAKIMIN, DOREEN WONG (K), JCMARRIE YUSOF, JULLEY FOO", petang: "MOHD AQMAL MD SALLEH, AJISAH MERIN, SHIRAH A. WAIDEH (K), SITI AIWA JAILIN", t6: "SITI SALMINIE RAMLIN, MARGARET MUGIN", ppki: "ANGELINE LIJI, MEGAWANA DEWI AHMAD" },
+      { m: "47", t: "22-26/11", pagi: "ALZUBIR RUSININ, DEWI AMELIA J. JUASER (K), DELIMAH MARADAN, NOR AZRINA JUHAILIN", petang: "JAPLEE BAKOK (K), TUESDILINAH KEKIJIN, NOR SUHADAH SUTAIL", t6: "UJIAH SABIN, FAUZI MOKSIN", ppki: "PRADESHING P. LIMBU, ELVY JUMAT" },
+      { m: "48", t: "29/11-03/12", pagi: "GARY BINJUMIN, JECKLIN ISHAK (K), MASAYUNI SAMININ, ROSNANIE JALIMAN", petang: "ROHININ SHAPI, SITI FATIMAH J. SALIUN, NUR MARIA JAMES (K), WENNARI MARIUH", t6: "MH FAIZAZ SUHAIBUL, NUR DIYANA TJUMAN", ppki: "YATISAH DUSAIN, LIBERIA INGGAM" },
+      { m: "—", t: "04/12 – 02/01", cuti: "CUTI PERSEKOLAHAN AKHIR TAHUN" }
+    ];
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderCommitteeCards(containerId, items) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items.map(item => `
+        <article class="filter-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-soft hover:border-brand-700/40 dark:hover:border-emerald-500/40 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-start gap-2.5 mb-2.5">
+              <span class="px-2 py-0.5 rounded-md bg-brand-900 text-gold-400 text-[11px] font-extrabold shrink-0 mt-0.5">${item.no}</span>
+              <h3 class="font-bold text-sm sm:text-[15px] text-slate-900 dark:text-white leading-snug">${item.title}</h3>
+            </div>
+            <div class="text-xs font-medium text-brand-900 dark:text-emerald-300 bg-brand-50/80 dark:bg-brand-900/30 border border-brand-100 dark:border-emerald-800/50 px-3 py-2 rounded-xl mb-3 leading-relaxed">
+              ${item.role}
+            </div>
+            <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed list-disc pl-4">
+              ${item.members.map(m => `<li>${m}</li>`).join('')}
+            </ul>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderBRMG() {
+      const container = document.getElementById('brmg-list');
+      container.innerHTML = dataBRMG.map(b => `
+        <div class="filter-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-soft">
+          <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-100 dark:border-slate-800">
+            <h3 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">${b.pemeriksa}</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-gold-100 text-gold-600 dark:bg-gold-600/20 dark:text-gold-300 text-xs font-bold shrink-0">${b.count} Guru</span>
+          </div>
+          <ol class="space-y-1 text-xs text-slate-600 dark:text-slate-300 list-decimal pl-4">
+            ${b.gurus.map(g => `<li>${g}</li>`).join('')}
+          </ol>
+        </div>
+      `).join('');
+    }
+
+    function renderTakwimPPKI() {
+      const tbody = document.getElementById('takwim-ppki-body');
+      tbody.innerHTML = takwimPPKI.map(row => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+          <td class="p-3 font-bold text-brand-800 dark:text-emerald-400">${row.bulan}</td>
+          <td class="p-3 font-medium text-slate-800 dark:text-slate-200">${row.aktiviti}</td>
+          <td class="p-3 text-slate-500 dark:text-slate-400">${row.tindakan}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderBertugas() {
+      const tbody = document.getElementById('bertugas-body');
+      tbody.innerHTML = dataBertugas.map(r => {
+        if (r.cuti) {
+          return `
+            <tr class="bg-gold-50/90 dark:bg-gold-600/15">
+              <td class="p-3 font-bold text-gold-600 dark:text-gold-400">${r.m}</td>
+              <td class="p-3 font-semibold text-gold-600 dark:text-gold-400">${r.t}</td>
+              <td colspan="4" class="p-3 font-extrabold text-center tracking-wide text-red-700 dark:text-red-300">${r.cuti}</td>
+            </tr>
+          `;
+        }
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 align-top">
+            <td class="p-3 font-extrabold text-brand-900 dark:text-emerald-400">${r.m}</td>
+            <td class="p-3 font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300">${r.t}</td>
+            <td class="p-3 leading-relaxed">${r.pagi}</td>
+            <td class="p-3 leading-relaxed">${r.petang}</td>
+            <td class="p-3 leading-relaxed">${r.t6}</td>
+            <td class="p-3 leading-relaxed">${r.ppki}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderStaf() {
+      const container = document.getElementById('staf-list');
+      container.innerHTML = dataStaf.map(s => `
+        <div class="filter-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-soft">
+          <div class="mb-3">
+            <span class="inline-block px-3 py-1 rounded-lg text-xs font-bold ${s.badge}">${s.kategori}</span>
+          </div>
+          <ul class="space-y-1 text-xs text-slate-600 dark:text-slate-300">
+            ${s.senarai.map(nama => `<li class="py-1 border-b border-slate-100 dark:border-slate-800/70 last:border-0">${nama}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    // ==================== NAVIGATION & UI STATE ====================
+    const sectionMeta = {
+      utama: { unit: "Eksekutif", title: "Utama & Perutusan Pengetua" },
+      dasar: { unit: "Garis Panduan", title: "Dasar & Ketetapan Mengikut Unit" },
+      pentadbiran: { unit: "Bahagian B", title: "Pengurusan & Pentadbiran Tahun 2027" },
+      kurikulum: { unit: "Bahagian C", title: "Pengurusan Kurikulum Tahun 2027" },
+      hem: { unit: "Bahagian D", title: "Pengurusan Hal Ehwal Murid (HEM) 2027" },
+      kokurikulum: { unit: "Bahagian E", title: "Pengurusan Kokurikulum Tahun 2027" },
+      ppki: { unit: "Bahagian G", title: "Pengurusan PPKI Tahun 2027" },
+      bertugas: { unit: "Operasi", title: "Jadual Guru Bertugas Mingguan 2027" },
+      staf: { unit: "Direktori", title: "Direktori & Tagging Staf Tahun 2027" }
+    };
+
+    function navigate(secId) {
+      document.querySelectorAll('.section-panel').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('sec-' + secId);
+      if (target) target.classList.remove('hidden');
+
+      const meta = sectionMeta[secId] || { unit: "Portal", title: "Buku Pengurusan 2027" };
+      document.getElementById('breadcrumb-unit').textContent = meta.unit;
+      document.getElementById('page-title').textContent = meta.title;
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === secId) {
+          btn.classList.add('bg-white', 'text-brand-900', 'font-semibold', 'shadow-xs');
+          btn.classList.remove('text-emerald-100/90', 'hover:bg-white/10', 'hover:text-white', 'font-medium');
+        } else {
+          btn.classList.remove('bg-white', 'text-brand-900', 'font-semibold', 'shadow-xs');
+          btn.classList.add('text-emerald-100/90', 'hover:bg-white/10', 'hover:text-white', 'font-medium');
+        }
+      });
+
+      toggleMobileSidebar(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let desktopCollapsed = false;
+    function toggleDesktopSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const main = document.getElementById('main-wrapper');
+      const labels = document.querySelectorAll('.sidebar-label');
+      desktopCollapsed = !desktopCollapsed;
+
+      if (desktopCollapsed) {
+        sidebar.classList.remove('w-72');
+        sidebar.classList.add('w-[72px]');
+        main.classList.remove('lg:ml-72');
+        main.classList.add('lg:ml-[72px]');
+        labels.forEach(l => l.classList.add('hidden'));
+      } else {
+        sidebar.classList.remove('w-[72px]');
+        sidebar.classList.add('w-72');
+        main.classList.remove('lg:ml-[72px]');
+        main.classList.add('lg:ml-72');
+        labels.forEach(l => l.classList.remove('hidden'));
+      }
+    }
+
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    // Sub-tabs
+    function switchDasarTab(unit) {
+      document.querySelectorAll('.dasar-tab-btn').forEach(b => {
+        const active = b.dataset.dasarTab === unit;
+        b.className = active
+          ? 'dasar-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-900 text-white shadow-xs'
+          : 'dasar-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300';
+      });
+      document.querySelectorAll('.dasar-card').forEach(card => {
+        card.classList.toggle('hidden', unit !== 'all' && card.dataset.dasarCard !== unit);
+      });
+    }
+
+    function switchKurikulumTab(tab) {
+      ['jk', 'pakej', 'brmg'].forEach(t => {
+        document.getElementById('kur-view-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.kur-tab-btn').forEach(b => {
+        const active = b.dataset.kurTab === tab;
+        b.className = active
+          ? 'kur-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-900 text-white shadow-xs'
+          : 'kur-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300';
+      });
+    }
+
+    // Section-level Filters
+    function filterCards(containerId, query) {
+      const q = query.toLowerCase().trim();
+      document.querySelectorAll(`#${containerId} .filter-card`).forEach(card => {
+        card.classList.toggle('hidden', q && !card.textContent.toLowerCase().includes(q));
+      });
+    }
+
+    function filterTable(tableId, query) {
+      const q = query.toLowerCase().trim();
+      document.querySelectorAll(`#${tableId} tbody tr`).forEach(tr => {
+        tr.classList.toggle('hidden', q && !tr.textContent.toLowerCase().includes(q));
+      });
+    }
+
+    // Helper: Highlight matching text safely
+    function highlightMatch(text, query) {
+      if (!query) return text;
+      const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escaped})`, 'gi');
+      return text.replace(regex, '<mark class="search-hl">$1</mark>');
+    }
+
+    // Global Live Search with Text Highlighting
+    function handleGlobalSearch(query) {
+      const q = query.toLowerCase().trim();
+      const drawer = document.getElementById('global-search-results');
+      const list = document.getElementById('global-search-list');
+      const clearBtn = document.getElementById('clear-search-btn');
+
+      if (!q) {
+        drawer.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        return;
+      }
+      clearBtn.classList.remove('hidden');
+      drawer.classList.remove('hidden');
+
+      const results = [];
+
+      dataPentadbiran.forEach(item => {
+        const matchedMembers = item.members.filter(m => m.toLowerCase().includes(q));
+        if (item.title.toLowerCase().includes(q) || item.role.toLowerCase().includes(q) || matchedMembers.length > 0) {
+          results.push({
+            unit: "Bahagian B: Pentadbiran",
+            sec: "pentadbiran",
+            title: `${item.no}. ${item.title}`,
+            detail: matchedMembers.length ? `Padanan ahli: ${matchedMembers.join(' • ')}` : item.role
+          });
+        }
+      });
+
+      dataKurikulum.forEach(item => {
+        const matchedMembers = item.members.filter(m => m.toLowerCase().includes(q));
+        if (item.title.toLowerCase().includes(q) || item.role.toLowerCase().includes(q) || matchedMembers.length > 0) {
+          results.push({
+            unit: "Bahagian C: Kurikulum",
+            sec: "kurikulum",
+            title: `${item.no}. ${item.title}`,
+            detail: matchedMembers.length ? `Padanan ahli: ${matchedMembers.join(' • ')}` : item.role
+          });
+        }
+      });
+
+      dataBRMG.forEach(b => {
+        const matchedGurus = b.gurus.filter(g => g.toLowerCase().includes(q));
+        if (b.pemeriksa.toLowerCase().includes(q) || matchedGurus.length > 0) {
+          results.push({
+            unit: "Pemeriksa BRMG 2027",
+            sec: "kurikulum",
+            title: b.pemeriksa,
+            detail: matchedGurus.length ? `Guru diselia: ${matchedGurus.join(', ')}` : `Jumlah diselia: ${b.count} guru`
+          });
+        }
+      });
+
+      dataHEM.forEach(item => {
+        const matchedMembers = item.members.filter(m => m.toLowerCase().includes(q));
+        if (item.title.toLowerCase().includes(q) || item.role.toLowerCase().includes(q) || matchedMembers.length > 0) {
+          results.push({
+            unit: "Bahagian D: HEM",
+            sec: "hem",
+            title: `${item.no}. ${item.title}`,
+            detail: matchedMembers.length ? `Padanan ahli: ${matchedMembers.join(' • ')}` : item.role
+          });
+        }
+      });
+
+      dataKokurikulum.forEach(item => {
+        const matchedMembers = item.members.filter(m => m.toLowerCase().includes(q));
+        if (item.title.toLowerCase().includes(q) || item.role.toLowerCase().includes(q) || matchedMembers.length > 0) {
+          results.push({
+            unit: "Bahagian E: Kokurikulum",
+            sec: "kokurikulum",
+            title: `${item.no}. ${item.title}`,
+            detail: matchedMembers.length ? `Padanan ahli: ${matchedMembers.join(' • ')}` : item.role
+          });
+        }
+      });
+
+      dataPPKI.forEach(item => {
+        const matchedMembers = item.members.filter(m => m.toLowerCase().includes(q));
+        if (item.title.toLowerCase().includes(q) || item.role.toLowerCase().includes(q) || matchedMembers.length > 0) {
+          results.push({
+            unit: "Bahagian G: PPKI",
+            sec: "ppki",
+            title: `${item.no}. ${item.title}`,
+            detail: matchedMembers.length ? `Padanan ahli: ${matchedMembers.join(' • ')}` : item.role
+          });
+        }
+      });
+
+      dataStaf.forEach(s => {
+        const matched = s.senarai.filter(n => n.toLowerCase().includes(q));
+        matched.forEach(m => {
+          results.push({ unit: "Direktori Staf 2027", sec: "staf", title: m, detail: s.kategori });
+        });
+      });
+
+      dataBertugas.forEach(r => {
+        if (!r.cuti) {
+          const blob = `minggu ${r.m} ${r.t} ${r.pagi} ${r.petang} ${r.t6} ${r.ppki}`.toLowerCase();
+          if (blob.includes(q)) {
+            results.push({
+              unit: "Guru Bertugas Mingguan",
+              sec: "bertugas",
+              title: `Minggu ${r.m} (${r.t})`,
+              detail: `Pagi: ${r.pagi} | Petang: ${r.petang} | T6: ${r.t6} | PPKI: ${r.ppki}`
+            });
+          }
+        }
+      });
+
+      document.getElementById('search-count-badge').textContent = `${results.length} rekod`;
+
+      if (results.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-500 col-span-2 py-4 text-center">Tiada rekod ditemui untuk carian "<strong>${query}</strong>".</p>`;
+      } else {
+        list.innerHTML = results.slice(0, 40).map(res => `
+          <div onclick="navigate('${res.sec}'); clearGlobalSearch();" class="cursor-pointer p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 hover:bg-brand-50 dark:hover:bg-brand-900/30 border border-slate-200/80 dark:border-slate-700 transition">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-800 dark:text-gold-400">${res.unit}</span>
+            <p class="text-xs font-bold text-slate-900 dark:text-white mt-0.5">${highlightMatch(res.title, query.trim())}</p>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 line-clamp-2 mt-1">${highlightMatch(res.detail, query.trim())}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    function clearGlobalSearch() {
+      document.getElementById('global-search').value = '';
+      document.getElementById('global-search-results').classList.add('hidden');
+      document.getElementById('clear-search-btn').classList.add('hidden');
+    }
+
+    // Initialize all sections on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCommitteeCards('pentadbiran-list', dataPentadbiran);
+      renderCommitteeCards('kurikulum-list', dataKurikulum);
+      renderBRMG();
+      renderCommitteeCards('hem-list', dataHEM);
+      renderCommitteeCards('kokurikulum-list', dataKokurikulum);
+      renderCommitteeCards('ppki-list', dataPPKI);
+      renderTakwimPPKI();
+      renderBertugas();
+      renderStaf();
+    });
+  </script>
+</body>
+</html>
