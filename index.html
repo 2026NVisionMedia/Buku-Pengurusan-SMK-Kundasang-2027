@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ms" class="scroll-smooth">
+<html lang="ms">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -78,6 +78,11 @@
     .jk-chevron { transition: transform 0.22s ease; }
     .jk-card[data-open="true"] .jk-chevron { transform: rotate(180deg); }
     .jk-card[data-open="false"] .jk-accordion-body { display: none; }
+
+    /* Mobile layout stability: elak ruang kosong sebelum kandungan */
+    .section-panel { width: 100%; }
+    .section-panel.hidden { display: none !important; }
+    main { display: block; width: 100%; }
   </style>
 </head>
 <body class="bg-[#F8FAFC] text-slate-800 dark:bg-[#0F172A] dark:text-slate-100 transition-colors duration-200 antialiased selection:bg-brand-900 selection:text-white">
@@ -222,7 +227,7 @@
   </aside>
 
   <!-- Main Viewport Area -->
-  <div id="main-wrapper" class="lg:ml-72 min-h-screen flex flex-col transition-all duration-300">
+  <div id="main-wrapper" class="lg:ml-72 min-h-screen block transition-all duration-300">
     <!-- Sticky Modern Topbar -->
     <header id="topbar" class="sticky top-0 z-20 h-16 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-4 sm:px-6 flex items-center">
       <div class="max-w-7xl w-full mx-auto flex items-center justify-between gap-3">
@@ -287,7 +292,7 @@
     </div>
 
     <!-- Main Content Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6">
 
       <!-- ==================== SECTION 1: UTAMA & PERUTUSAN PENGETUA ==================== -->
       <section id="sec-utama" class="section-panel space-y-6">
@@ -591,7 +596,7 @@
 
       <!-- ==================== SECTION 3: BAHAGIAN B - PENTADBIRAN ==================== -->
       <section id="sec-pentadbiran" class="section-panel hidden space-y-4">
-        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-soft flex flex-col gap-3.5 no-print lg:sticky lg:top-16 lg:z-10">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-soft flex flex-col gap-3.5 no-print">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <span class="text-[11px] font-bold uppercase tracking-widest text-[#059669]">Bahagian B</span>
@@ -631,7 +636,7 @@
 
         <!-- Sub-view 1: JK Kurikulum -->
         <div id="kur-view-jk" class="space-y-4">
-          <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 no-print lg:sticky lg:top-16 lg:z-10">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 no-print">
             <div class="relative w-full sm:w-80">
               <input type="text" placeholder="Tapis nama JK atau guru..." oninput="filterCommitteeAccordion('kurikulum-list', 'kurikulum-count', this.value)" class="w-full pl-9 pr-3.5 py-2 text-xs sm:text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 focus:border-[#2563EB]" />
               <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
@@ -731,7 +736,7 @@
 
       <!-- ==================== SECTION 5: BAHAGIAN D - HEM ==================== -->
       <section id="sec-hem" class="section-panel hidden space-y-4">
-        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-soft flex flex-col gap-3.5 no-print lg:sticky lg:top-16 lg:z-10">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-soft flex flex-col gap-3.5 no-print">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <span class="text-[11px] font-bold uppercase tracking-widest text-[#D97706]">Bahagian D</span>
@@ -756,7 +761,7 @@
 
       <!-- ==================== SECTION 6: BAHAGIAN E - KOKURIKULUM ==================== -->
       <section id="sec-kokurikulum" class="section-panel hidden space-y-4">
-        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-soft flex flex-col gap-3.5 no-print lg:sticky lg:top-16 lg:z-10">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-soft flex flex-col gap-3.5 no-print">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <span class="text-[11px] font-bold uppercase tracking-widest text-[#E11D48]">Bahagian E</span>
@@ -814,7 +819,7 @@
           </div>
         </div>
 
-        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 no-print lg:sticky lg:top-16 lg:z-10">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 no-print">
           <div class="relative w-full sm:w-80">
             <input type="text" placeholder="Tapis nama JK atau guru PPKI..." oninput="filterCommitteeAccordion('ppki-list', 'ppki-count', this.value)" class="w-full pl-9 pr-3.5 py-2 text-xs sm:text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/25 focus:border-[#7C3AED]" />
             <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
@@ -1458,7 +1463,10 @@
       });
 
       toggleMobileSidebar(false);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Scroll serta-merta ke atas (elak glitch ruang kosong di pelayar telefon pintar)
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
     }
 
     let desktopCollapsed = false;
