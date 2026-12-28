@@ -357,13 +357,14 @@
               </button>
               <button onclick="navigate('kurikulum'); switchKurikulumTab('brmg')" class="p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-left transition group">
                 <p class="text-[10px] font-bold uppercase tracking-wider text-gold-400">83 Guru Diselia</p>
-                <p class="text-xs font-bold text-white mt-0.5 group-hover:translate-x-0.5 transition-transform">Pemeriksa BRMG →</p>
+                <p class="text-xs font-bold text-white mt-0.5 group-hover:translate-x-0.5 transition-transform">Pemeriksa eRPH / BRMG →</p>
               </button>
-              <button onclick="navigate('staf')" class="p-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-brand-950 text-left transition shadow-xs group">
-                <p class="text-[10px] font-extrabold uppercase tracking-wider opacity-80">97 Warga Kerja</p>
-                <p class="text-xs font-extrabold mt-0.5 group-hover:translate-x-0.5 transition-transform">Direktori Staf →</p>
-              </button>
-            </div>
+            <p class="text-xs text-slate-50">21 Jawatankuasa Kurikulum, Pakej Mata Pelajaran T1–T5 & Pemeriksa eRPH / BRMG 2027</p>
+          </div>
+          <div class="flex flex-wrap gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl self-start">
+            <button onclick="switchKurikulumTab('jk')" data-kur-tab="jk" class="kur-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-900 text-white shadow-xs">21 Jawatankuasa</button>
+            <button onclick="switchKurikulumTab('pakej')" data-kur-tab="pakej" class="kur-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Pakej MP T1–T5</button>
+            <button onclick="switchKurikulumTab('brmg')" data-kur-tab="brmg" class="kur-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Pemeriksa eRPH / BRMG (83)</button>
           </div>
         </div>
 
@@ -420,11 +421,11 @@
               “Berilmu Progresif • SaKuRa Rise Up!”
             </span>
           </div>
-
-          <div class="space-y-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            <p class="font-semibold text-slate-900 dark:text-white">Dengan penuh rasa syukur, saya mengalu-alukan seluruh warga SMK Kundasang ke sesi persekolahan 2027.</p>
-            <p>
-              Tahun ini menuntut kita terus memperkukuh profesionalisme, komitmen dan kecemerlangan sekolah dalam menghadapi pelbagai peluang serta cabaran baharu. <strong>Buku Pengurusan SMK Kundasang 2027</strong> merupakan panduan utama warga sekolah dalam melaksanakan tugas dan tanggungjawab. Selaras dengan pendigitalan pengurusan, buku ini turut disediakan dalam format digital melalui <em>flipbook</em> dan platform berkonsepkan portal atau laman sesawang bagi memudahkan capaian maklumat dan meningkatkan kecekapan pengurusan.
+        <!-- Sub-view 3: Pemeriksa eRPH / BRMG 2027 -->
+        <div id="kur-view-brmg" class="hidden space-y-4">
+          <div class="bg-gold-50 dark:bg-gold-600/10 border border-gold-500/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium">
+              Agihan Pengurusan <strong>eRPH / Buku Rekod Mengajar Guru (BRMG)</strong> & Buku Laporan Bimbingan & Kaunseling Tahun 2027 (Jumlah: <strong>83 Guru</strong> diselia, tidak termasuk Pengetua).
             </p>
             <p>
               Pelaksanaan <strong>Rancangan Pendidikan Malaysia (RPM) 2026–2035</strong>, khususnya <strong>Prakarsa Impak Segera (Quick Wins) 2026–2027</strong>, memberikan penekanan kepada penambahbaikan dalam aspek infrastruktur, pendigitalan, kecerdasan buatan (AI), sokongan kepada guru, pendidikan inklusif dan pembangunan kepimpinan murid. Justeru, perancangan sekolah perlu dijajarkan dengan hala tuju KPM dan keutamaan JPN Sabah melalui pelan operasi yang jelas, bersasar dan boleh diukur.
@@ -1740,7 +1741,7 @@
         const matchedGurus = b.gurus.filter(g => g.toLowerCase().includes(q));
         if (b.pemeriksa.toLowerCase().includes(q) || matchedGurus.length > 0) {
           results.push({
-            unit: "Pemeriksa BRMG 2027",
+            unit: "Pemeriksa eRPH / BRMG 2027",
             sec: "kurikulum",
             title: b.pemeriksa,
             detail: matchedGurus.length ? `Guru diselia: ${matchedGurus.join(', ')}` : `Jumlah diselia: ${b.count} guru`
